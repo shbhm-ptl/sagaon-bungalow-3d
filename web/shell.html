@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sagaon bungalow, Plan A in 3D</title>
+<meta name="claude:search" content="An interactive 3D model of Plan A for a furnished two-storey bungalow with three upstairs bedrooms, two walk-in closets and stairs to the roof. Turn the whole home with the roof off, view it from the street, or pick a room to step inside at eye level, look around and walk by tapping the floor. A virtual house tour and architectural walkthrough in neoclassical style.">
+<style>
+@font-face{font-family:Pop;font-weight:400;src:url(__F400__) format('woff2')}@font-face{font-family:Pop;font-weight:500;src:url(__F500__) format('woff2')}
+:root{--paper:#F4F0EA;--ink:#3A2E26;--soft:#7A6A5D;--line:#D9CEC1;--brown:#6B5440}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#C9D3BF;color:var(--ink);font:400 14px/1.4 Pop,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;left:0;right:0;top:0;bottom:calc(54px + max(12px,env(safe-area-inset-bottom)));overflow:hidden}#stage canvas{display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+#top{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:flex;gap:8px;align-items:stretch;max-width:calc(100vw - 24px);pointer-events:none}
+#card{background:var(--paper);border-radius:10px;padding:8px 14px 9px;pointer-events:auto}
+h1{font-size:16px;line-height:1.3;font-weight:500;margin:0}#s{margin:0;color:var(--soft);font-size:12.5px}
+#back{display:none;pointer-events:auto;border:0;background:var(--brown);color:#fff;border-radius:10px;width:46px;min-height:46px;place-items:center}.in #back{display:grid}
+#tip{display:none}.in #tip{display:block;color:var(--soft);font-size:12.5px;margin:0}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;align-items:center;overflow-x:auto;padding:10px max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));background:var(--paper);scrollbar-width:none}#bar::-webkit-scrollbar{display:none}
+#bar button{flex:none;border:1px solid var(--line);background:#fff;border-radius:8px;min-height:44px;padding:0 13px;font-size:13.5px}#bar button[aria-current=true]{background:var(--brown);border-color:var(--brown);color:#fff}
+#bar span{flex:none;color:var(--soft);font-size:12.5px;padding:0 4px 0 10px}
+#lift{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(66px + max(12px,env(safe-area-inset-bottom)));display:flex;flex-direction:column;gap:8px}#lift button{border:0;background:var(--brown);color:#fff;border-radius:10px;min-height:46px;padding:0 16px;font-weight:500}#lift button[hidden]{display:none}
+#labels button{position:fixed;left:0;top:0;border:0;background:rgba(58,46,38,.86);color:#fff;border-radius:6px;padding:3px 8px;font-size:12px;line-height:1.35;white-space:nowrap}#labels button:hover{background:var(--brown)}#labels .hid,.in #labels,.ext #labels{visibility:hidden}.in #labels button,.ext #labels button{visibility:hidden}
+#veil{position:fixed;inset:0;background:var(--paper);opacity:0;pointer-events:none;transition:opacity .3s}#veil.on{opacity:1}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--paper);color:var(--soft);padding:24px;text-align:center}
+@media(prefers-reduced-motion:reduce){#veil{transition:none}}
+</style></head><body>
+<div id="stage"></div><div id="labels"></div><div id="veil"></div>
+<div id="top"><button id="back" aria-label="Back to both floors from above"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 6 10l6 6"/></svg></button><div id="card"><h1 id="h">Outside</h1><p id="s"></p><p id="tip">Drag to look around. Tap the floor to walk.</p></div></div>
+<div id="lift"><button id="up" hidden>Go up the stairs</button><button id="down" hidden>Go down the stairs</button></div><nav id="bar" aria-label="Rooms"></nav><div id="load">Opening the house…</div>
+<script type="application/octet-stream" id="geo">__GEO__</script>
+<script>const META=__META__;const IMG=__IMG__;</script>
+<script>__APP__</script></body></html>

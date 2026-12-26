@@ -1,0 +1,8 @@
+{
+  "name": "sagaon-bungalow-3d",
+  "private": true,
+  "type": "module",
+  "description": "Bungalow, Sagaon. Plan A as a 3D model for Blender and the browser.",
+  "scripts": { "model": "./run.sh model", "web": "./run.sh web" },
+  "dependencies": { "three": "0.188.0", "esbuild": "0.28.2" }
+}

@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+.DS_Store
+assets/cache/
+out/
+renders/
+*.blend1
+*.mp4
