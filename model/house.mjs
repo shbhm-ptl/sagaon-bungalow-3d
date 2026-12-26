@@ -21,7 +21,8 @@ function run(e,s,t,z,pr,mat,k0,k1){const P=(u,d,h)=>[e.a[0]+e.d[0]*u+e.n[0]*d,e.
 // picture-frame moulding: rings of [inset,depth]
 export function frame(e,u0,z0,u1,z1,pr,mat){const P=(u,h,d)=>[e.a[0]+e.d[0]*u+e.n[0]*d,e.a[1]+e.d[1]*u+e.n[1]*d,h];
   for(let i=0;i<pr.length-1;i++){const[s,d]=pr[i],[t,f]=pr[i+1];const A=[[u0+s,z0+s],[u1-s,z0+s],[u1-s,z1-s],[u0+s,z1-s]],B=[[u0+t,z0+t],[u1-t,z0+t],[u1-t,z1-t],[u0+t,z1-t]];for(let k=0;k<4;k++){const m=(k+1)%4;quad(P(...A[k],d),P(...A[m],d),P(...B[m],f),P(...B[k],f),mat,11,{flip:true})}}}
-const BASE=[[0,0],[.9,0],[.9,4.6],[.55,5.4],[.45,5.9],[0,6]],RAIL=[[0,0],[.5,.2],[1.3,1],[1.3,1.7],[.6,2.2],[0,2.4]],CROWN=[[0,0],[.6,.2],[.9,1.6],[2.2,3.2],[3.9,4.6],[4.4,5.3],[4.4,6.4],[5.4,6.9],[5.4,7.4]],PANEL=[[0,0],[.15,.75],[.75,.95],[1.2,.4],[1.6,.55],[1.95,0]],CASE=[[0,0],[.1,1],[.9,1.15],[1.3,.8],[3.1,.7],[3.5,.7],[3.5,-.2]];
+const BASE=[[0,0],[.9,0],[.9,4.6],[.55,5.4],[.45,5.9],[0,6]],RAIL=[[0,0],[.5,.2],[1.3,1],[1.3,1.7],[.6,2.2],[0,2.4]],CROWN=[[0,0],[.6,.2],[.9,1.6],[2.2,3.2],[3.9,4.6],[4.4,5.3],[4.4,6.4],[5.4,6.9],[5.4,7.4]],PANEL=[[0,0],[.15,.75],[.75,.95],[1.2,.4],[1.6,.55],[1.95,0]],CASE=[[0,0],[.1,1],[.9,1.15],[1.3,.8],[3.1,.7],[3.46,.7],[3.46,-.2]];   // stops just short of the opening, so no two faces lie in one plane
+
 for(const[id,r]of Object.entries(ROOMS)){const z=FZ[r.f],h=r.h??CH;cur.g=GR[r.f];cur.room=id;r.z=z;const E=edges(r.poly),X=r.poly.map(p=>p[0]),Y=r.poly.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
   const fl=r.floor??polyRects(r.poly);const toR=R=>R.map(([a,b,c,d])=>[a-x0,b-y0,c-x0,d-y0]);
   plane([x0,y0,z],[1,0,0],[0,1,0],x1-x0,y1-y0,toR(fl),[0,0,1],r.bath?'stone':r.f==='tf'?'stone':'chevron',.45);

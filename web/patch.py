@@ -22,3 +22,15 @@ else:
                 for r in(1,0):k=r+1;G[r,:]=np.maximum(G[r,:],G[k,:]);G[-1-r,:]=np.maximum(G[-1-r,:],G[-1-k,:]);G[:,r]=np.maximum(G[:,r],G[:,k]);G[:,-1-r]=np.maximum(G[:,-1-r],G[:,-1-k])
                 l[p['v0']:p['v0']+5005]=G.reshape(-1,3);q=P[i+1];a=slice(q['v0'],q['v0']+q['n']);e=l[a];m=e.mean(1);X=V[a,:3];ok=m>.3*np.median(m[m>1e-4]);d,k=cKDTree(X[ok]).query(X[~ok]);e[~ok]=e[ok][k]*.9;l[a]=e;print('light',s,(~ok).sum())
         np.save(f'out/lv{s}.npy',l.reshape(-1))
+    # plain storage rooms: soften the wall light so no patches show
+    from scipy.ndimage import gaussian_filter as G
+    AW,AH=j['atlas'];RN=j['roomNames'];names=[m['n'] for m in j['mats']];L=np.load('out/lm0.npy').reshape(AH,AW,3);done=set()
+    for p in P:
+        if RN[p['r']] not in('closetn','closetf','store','storage') or names[p['m']]!='paint':continue
+        u=V[p['v0']:p['v0']+p['n'],8:10]
+        if u[:,0].max()<0:continue
+        x0,y0=np.floor(u.min(0)*[AW,AH]).astype(int);x1,y1=np.ceil(u.max(0)*[AW,AH]).astype(int);k=(x0,y0,x1,y1)
+        if k in done:continue
+        done.add(k);a=L[y0:y1,x0:x1];w=(a.sum(2)>1e-4).astype(np.float32);b=G(w,9)+1e-6
+        for c in range(3):s=G(a[...,c]*w,9)/b;m=np.median(a[...,c][w>0]) if w.any() else 0;a[...,c]=np.where(w>0,s*.85+np.minimum(a[...,c],m*2.5)*.15,s)
+    np.save('out/lm0.npy',L.reshape(-1));print('soft walls',len(done))
