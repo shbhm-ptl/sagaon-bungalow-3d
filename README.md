@@ -19,6 +19,32 @@ Plan A of the new floor plans as a full 3D model: ground floor, upper floor with
 
 **In a browser:** open `browser/Sagaon_Bungalow_Plan_A.html`.
 
+## Make the 2-minute walkthrough video
+
+The camera walk is in `blender/walk.py`. Rendering takes many hours, so it can be split across two Macs and stopped at any time. Finished frames are kept.
+
+On the MacBook:
+
+```sh
+cd ~/code/sagaon-bungalow-3d && ./run.sh video mac
+```
+
+On the Mac Mini:
+
+```sh
+cd ~/code/sagaon-bungalow-3d && ./run.sh video mini
+```
+
+Each Mac shows how long its share still needs. Press Ctrl+C to stop, and run the same line again to carry on. A Mac that finishes early starts on the other one's frames.
+
+When both are done, on the MacBook (`mini` is the Mini's name on the network, with Remote Login on):
+
+```sh
+./run.sh join mini
+```
+
+Without Remote Login, copy the files from the Mini's `renders/video` folder into the same folder on the MacBook, then run `./run.sh join`. The video ends up in `renders/`.
+
 ## Change it and build it again
 
 The same commands work on a Mac and on a Linux machine without a screen, so the work can move between the two. GitHub holds the main copy.

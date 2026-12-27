@@ -5,6 +5,8 @@
 #   ./run.sh blend      3D shapes -> bungalow_plan_a.blend
 #   ./run.sh open       open the model in Blender    (Mac)
 #   ./run.sh pictures   render pictures into renders/   e.g.  ./run.sh pictures --cam 10,21 --samples 512
+#   ./run.sh video mac  render the 2-minute walkthrough on the MacBook; on the Mac Mini use: ./run.sh video mini
+#   ./run.sh join       put the frames together into one video. With the Mini's name it copies its frames first: ./run.sh join mini
 #   ./run.sh web        make the browser version, out/Sagaon_Bungalow_Plan_A.html
 #   ./run.sh all        model + blend + web
 set -e
@@ -27,7 +29,14 @@ case "$1" in
   blend) blender_run blender/build_blend.py ;;
   open) open -a Blender bungalow_plan_a.blend ;;
   pictures) shift; blender_run blender/render.py "$@" ;;
+  video)
+    shift; [ -x "$APP" ] || [ "$(uname)" != Darwin ] || { echo "Blender is not in Applications yet. Get it from https://www.blender.org/download/"; exit 1; }
+    if command -v caffeinate >/dev/null; then caffeinate -i -s -w $$ & fi   # keeps the Mac awake while this runs
+    blender_run blender/video.py "$@" | grep --line-buffered -E '>>>|^Using|rror|Use:|not fully' ;;
+  join)
+    mkdir -p renders/video; if [ -n "$2" ]; then rsync -a --include='f*.jpg' --exclude='*' "$2:code/sagaon-bungalow-3d/renders/video/" renders/video/; fi
+    blender_run blender/join.py | grep -E '>>>|rror' ; [ "$(uname)" != Darwin ] || open -R renders/Sagaon_Bungalow_Plan_A_walkthrough.mp4 2>/dev/null || true ;;
   web) python3 web/bake.py 01 && python3 web/patch.py light && node web/export.mjs && python3 web/pack.py ;;
   all) model/build.sh && blender_run blender/build_blend.py && "$0" web ;;
-  *) sed -n 2,10p "$0" ;;
+  *) sed -n 2,12p "$0" ;;
 esac
