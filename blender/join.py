@@ -8,9 +8,13 @@ miss=[i for i in range(a,b) if not os.path.exists(f'{SRC}/f{i:05d}.jpg')]
 if miss:
     print(f'\n>>> {len(miss)} of {b-a} frames are still missing, the first one is {miss[0]}. Copy the other Mac\'s frames over, or run "./run.sh video" to make the rest here.');sys.exit(1)
 T=(b-a)/walk.FPS;ff=None if '--blender' in A else shutil.which('ffmpeg') or next((p for p in('/opt/homebrew/bin/ffmpeg','/usr/local/bin/ffmpeg') if os.path.exists(p)),None)
-if ff:   # a very light clean-up between frames, then fades at the two ends
-    v=f'hqdn3d=1:0.8:4:4,fade=t=in:d=0.6,fade=t=out:st={T-.9:.3f}:d=0.9,scale=in_range=pc:out_range=tv:out_color_matrix=bt709'
-    subprocess.run([ff,'-y','-loglevel','error','-framerate',str(walk.FPS),'-start_number',str(a),'-i',SRC+'/f%05d.jpg','-frames:v',str(b-a),'-vf',v,'-c:v','libx264','-preset','slow','-crf','16','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',OUT],check=True)
+if ff:   # each shot gets a very light clean-up between its own frames; the first stairs shot is lit by one lamp, so it is brightened; fades at the two ends
+    F=walk.frames();cuts=[a]+[i for i in range(a+1,b) if F[i]['cut']]+[b];inp=[];g=''
+    for k,(x,y) in enumerate(zip(cuts,cuts[1:])):
+        inp+=['-framerate',str(walk.FPS),'-start_number',str(x),'-t',f'{(y-x)/walk.FPS:.4f}','-i',SRC+'/f%05d.jpg'];lift="format=gbrp,"+"lutrgb="+":".join(f"{c}='255*(1-pow(1-val/255,1.7))'" for c in 'rgb')+"," if F[x]['shot']=='Up the stairs' else ''
+        g+=f'[{k}:v]{lift}scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv444p,hqdn3d=1:0.8:4:4,setsar=1[s{k}];'
+    n=len(cuts)-1;g+=''.join(f'[s{k}]' for k in range(n))+f'concat=n={n}:v=1:a=0,fade=t=in:d=0.6,fade=t=out:st={T-.9:.3f}:d=0.9,format=yuv420p[v]'
+    subprocess.run([ff,'-y','-loglevel','error',*inp,'-filter_complex',g,'-map','[v]','-r',str(walk.FPS),'-c:v','libx264','-preset','slow','-crf','16','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-movflags','+faststart',OUT],check=True)
 else:
     import bpy
     bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;r=S.render;im=bpy.data.images.load(f'{SRC}/f{a:05d}.jpg');r.resolution_x,r.resolution_y=im.size;r.resolution_percentage=100;r.fps=walk.FPS;S.frame_start=1;S.frame_end=b-a;S.view_settings.view_transform='Standard'
