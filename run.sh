@@ -14,9 +14,9 @@ cd "$(dirname "$0")"
 APP=/Applications/Blender.app/Contents/MacOS/Blender
 blender_run() {   # script, then its arguments
   s=$1; shift
-  if [ -n "$BLENDER" ]; then "$BLENDER" -b --python "$s" -- "$@"
-  elif [ -x "$APP" ]; then "$APP" -b --python "$s" -- "$@"
-  elif command -v blender >/dev/null; then blender -b --python "$s" -- "$@"
+  if [ -n "$BLENDER" ]; then "$BLENDER" -b --python-exit-code 1 --python "$s" -- "$@"
+  elif [ -x "$APP" ]; then "$APP" -b --python-exit-code 1 --python "$s" -- "$@"
+  elif command -v blender >/dev/null; then blender -b --python-exit-code 1 --python "$s" -- "$@"
   else python3 "$s" "$@"; fi
 }
 case "$1" in
@@ -32,7 +32,7 @@ case "$1" in
   video)
     shift; [ -x "$APP" ] || [ "$(uname)" != Darwin ] || { echo "Blender is not in Applications yet. Get it from https://www.blender.org/download/"; exit 1; }
     if command -v caffeinate >/dev/null; then caffeinate -i -s -w $$ & fi   # keeps the Mac awake while this runs
-    blender_run blender/video.py "$@" | grep --line-buffered -E '>>>|^Using|rror|Use:|not fully' ;;
+    blender_run blender/video.py "$@" | grep --line-buffered -E '>>>|^Using|rror|Traceback|  File |Use:|not fully' ;;
   join)
     mkdir -p renders/video; if [ -n "$2" ]; then rsync -a --include='f*.jpg' --exclude='*' "$2:code/sagaon-bungalow-3d/renders/video/" renders/video/; fi
     blender_run blender/join.py | grep -E '>>>|rror' ; [ "$(uname)" != Darwin ] || open -R renders/Sagaon_Bungalow_Plan_A_walkthrough.mp4 2>/dev/null || true ;;

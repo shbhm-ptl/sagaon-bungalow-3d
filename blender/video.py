@@ -59,7 +59,7 @@ if '--only' in A:todo=[int(x) for x in arg('only','').split(',')]
 else:
     a,b=int(arg('from',0)),min(N,int(arg('to',N)));al=list(range(a,b));mine=[i for i in al if i%3!=2];other=[i for i in al if i%3==2]
     todo=dict(all=al,mac=mine+other[::-1],mini=other+mine[::-1])[who];share=dict(all=len(al),mac=len(mine),mini=len(other))[who]
-left=[i for i in todo if not os.path.exists(path(i)) or '--only' in A];first=set(todo[:share]) if '--only' not in A else set(todo);print(f"\nUsing {name or 'the processor'} ({dev}). {len(todo)-len(left)} of {len(todo)} frames are already done.",flush=True)
+left=[i for i in todo if not os.path.exists(path(i)) or '--only' in A];first=set(todo[:share]) if '--only' not in A else set(todo);print(f"\nUsing {name or 'the processor'} ({dev}). {len(todo)-len(left)} of {len(todo)} frames are already done.\n>>> Getting ready. The first frame can take a few minutes, the rest are faster. Press Ctrl+C to stop, run the same line to carry on.",flush=True)
 T=[];log=open(OUT+f'/progress_{who}.txt','a')
 clock=lambda s:f'{int(s//3600)} h {int(s%3600//60)} min' if s>=3600 else f'{int(s//60)} min'
 for i in left:
