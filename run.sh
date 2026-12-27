@@ -36,8 +36,9 @@ case "$1" in
   join)
     shift; mkdir -p renders/video
     for from in "$@"; do   # a folder on this Mac, or the network name of another Mac
-      if [ -d "$from" ]; then from="$from/"; else from="$from:code/sagaon-bungalow-3d/renders/video/"; fi
-      echo ">>> Copying frames from $from"; rsync -a --include='f*.jpg' --exclude='*' "$from" renders/video/
+      echo ">>> Copying frames from $from"
+      if [ -d "$from" ]; then cp "$from"/f*.jpg renders/video/
+      else rsync -a --include='f*.jpg' --exclude='*' "$from:code/sagaon-bungalow-3d/renders/video/" renders/video/; fi
     done
     blender_run blender/join.py | grep -E '>>>|rror' ; [ "$(uname)" != Darwin ] || open -R renders/Sagaon_Bungalow_Plan_A_walkthrough.mp4 2>/dev/null || true ;;
   web) python3 web/bake.py 01 && python3 web/patch.py light && node web/export.mjs && python3 web/pack.py ;;
