@@ -32,7 +32,7 @@ if hasattr(c,'denoising_use_gpu'):c.denoising_use_gpu=dev!='CPU'
 r.resolution_x=1920;r.resolution_y=1080;r.resolution_percentage=int(arg('size',100));r.fps=walk.FPS;r.use_persistent_data=True;r.use_file_extension=False
 r.image_settings.file_format='JPEG';r.image_settings.quality=97;r.use_motion_blur=True;r.motion_blur_shutter=.45
 F=walk.frames();N=len(F);I=.0254;cam=bpy.data.objects.new('Walk camera',bpy.data.cameras.new('Walk camera'));S.collection.objects.link(cam);S.camera=cam;cam.data.clip_start=.03;cam.data.clip_end=500;cam.data.sensor_width=36;cam.rotation_mode='QUATERNION'
-doors=[(o,o.location.copy(),a,90) for o,a in((bpy.data.objects.get('Main door left'),0),(bpy.data.objects.get('Main door right'),180)) if o]
+doors=[(o,o.location.copy(),a,90) for n,a in(('Main door left',0),('Main door right',180)) for o in bpy.data.objects if o.name.startswith(n)]   # the wood and the brass handles
 def pose(f):
     e=Vector(f['eye'])*I;d=Vector(f['look'])*I-e;return e,d.to_track_quat('-Z','Y')
 def near(i,k):   # the frame before or after, kept inside the same shot so a cut is never blurred

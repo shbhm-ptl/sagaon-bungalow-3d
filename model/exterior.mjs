@@ -23,9 +23,15 @@ for(const[a,b,c,d]of[[-66,-66,170,-54],[309,-66,546,-54],[534,-54,546,507],[-66,
 box(190,-58,G,290,0,-.6,'step',{r:.4,t:9});for(let k=1;k<=4;k++)box(189,-58-12*k,G,291,-57-12*(k-1),-.6-5.88*k,'step',{r:.5,seg:2,t:9});for(let k=0;k<4;k++)box(292,507+12*k,G,348,520+12*k,-2-5.6*(k+1)+1,'step',{r:.4,t:12});
 for(const s of[-1,1])for(const[y0,y1,h]of[[-84,-57.5,6],[-110,-84,-11]]){const x=240+s*60.2;box(x-9.4,y0,G,x+9.4,y1,h,'rubble',{r:.5,t:9});box(x-11,y0-1.6,h,x+11,y1+(h>0?0:1.6),h+3.4,'cast',{r:.7,seg:2,t:9})}
 // ---------- arched portico
-for(const s of[-1,1]){const x=240+s*39;box(x-9,-58,-.6,x+9,-.2,118,'cast',{r:.2,t:9});   // side wall and pier
+// side wall of the porch at x, 18 inches thick, with a 38 inch wide arched opening (87 inches high) to walk through to the terrace
+const sideArch=x=>{const y0=-47,y1=-9,yc=(y0+y1)/2,R=(y1-y0)/2,ZS=68,op={r:.2,t:9};box(x-9,-58,-.6,x+9,y0,118,'cast',op);box(x-9,y1,-.6,x+9,-.2,118,'cast',op);
+  for(const s of[-1,1]){grid(36,4,(u,v)=>{const a=P*(1-u),y=yc+R*Math.cos(a),z=ZS+R*Math.sin(a);return[x+s*8.98,y,z+(118-z)*v]},'cast',{flip:s<0});   // wall above the opening, both sides
+    const pr=[[0,0],[0,1],[1,1.5],[2.6,1.5],[3.6,.9],[3.6,0]];for(let k=0;k<pr.length-1;k++){const q=(t,v)=>{const r=R+pr[k][0]*(1-v)+pr[k+1][0]*v,d=pr[k][1]*(1-v)+pr[k+1][1]*v,a=P*(1-t);return[x+s*(9+d),yc+r*Math.cos(a),ZS+r*Math.sin(a)]};grid(32,1,q,'cast',{flip:s<0})}
+    for(const g of[-1,1])box(Math.min(x+s*8.9,x+s*10.5),yc+g*(R+1.8)-1.8,-.6,Math.max(x+s*8.9,x+s*10.5),yc+g*(R+1.8)+1.8,ZS,'cast',{r:.3,seg:2,t:12})}
+  grid(36,4,(u,v)=>{const a=P*(1-u);return[x-9+18*v,yc+R*Math.cos(a),ZS+R*Math.sin(a)]},'cast',{})};
+for(const s of[-1,1]){const x=240+s*39;sideArch(x);   // side wall with an opening to the front terrace
   at(x,-58,0,0,()=>{box(-10.6,-2.4,-.6,10.6,1,9,'cast',{r:.5,seg:2,t:9});box(-9.6,-1.7,9,9.6,1,11,'cast',{r:.5,seg:2,t:9});box(-7.6,-1.4,11,7.6,1,78,'cast',{r:.3,t:9});panel(-5,16,5,73,-1.4);box(-8.6,-2,78,8.6,1,80,'cast',{r:.4,seg:2,t:9});box(-9.8,-3,80,9.8,1,84,'cast',{r:.6,seg:2,t:9});box(-7.6,-1.2,84,7.6,1,112,'cast',{r:.3,t:9});panel(-4.6,89,4.6,108,-1.2);box(-9.4,-2.6,112,9.4,1,117.9,'cast',{r:.7,seg:2,t:9})});
-  for(const y of[-44,-16])at(240+s*30,y,0,s*-90,()=>panel(-9,14,9,76,0))}
+}
 const AR=30,AZ=84,arc=(a,r)=>[240+r*Math.cos(a),AZ+r*Math.sin(a)];
 grid(40,3,(u,v)=>{const a=P*(1-u),c=Math.cos(a),s=Math.sin(a),k=Math.min(48/Math.max(Math.abs(c),1e-6),34/Math.max(s,1e-6)),r=AR+(k-AR)*v;return[240+r*c,-57.4,AZ+r*s]},'cast',{});   // face over the arch
 grid(36,8,(u,v)=>{const q=arc(P*(1-u),AR);return[q[0],-58+57.6*v,q[1]]},'cast',{flip:true});   // vault
