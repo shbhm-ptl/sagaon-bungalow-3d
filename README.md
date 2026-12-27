@@ -21,29 +21,23 @@ Plan A of the new floor plans as a full 3D model: ground floor, upper floor with
 
 ## Make the 2-minute walkthrough video
 
-The camera walk is in `blender/walk.py`. Rendering takes many hours, so it can be split across two Macs and stopped at any time. Finished frames are kept.
-
-On the MacBook:
+The camera walk is in `blender/walk.py`. Rendering takes many hours, so up to three Macs can share it, and each one can be stopped at any time. Finished frames are kept.
 
 ```sh
-cd ~/code/sagaon-bungalow-3d && ./run.sh video mac
+./run.sh video mac      # MacBook: two of every five frames
+./run.sh video work     # second laptop: another two of every five
+./run.sh video mini     # Mac Mini: the fifth one
 ```
 
-On the Mac Mini:
+Each Mac shows how long its share still needs. Press Ctrl+C to stop, and run the same line again to carry on. A Mac that finishes its share goes on with the frames of the others, so it also works with only two of them.
+
+When they are done, bring the frames together on one Mac. `mini` is a Mac's name on the network (with Remote Login on). For a Mac without Remote Login, copy its `renders/video` folder over and give the place where it landed:
 
 ```sh
-cd ~/code/sagaon-bungalow-3d && ./run.sh video mini
+./run.sh join mini ~/Downloads/video
 ```
 
-Each Mac shows how long its share still needs. Press Ctrl+C to stop, and run the same line again to carry on. A Mac that finishes early starts on the other one's frames.
-
-When both are done, on the MacBook (`mini` is the Mini's name on the network, with Remote Login on):
-
-```sh
-./run.sh join mini
-```
-
-Without Remote Login, copy the files from the Mini's `renders/video` folder into the same folder on the MacBook, then run `./run.sh join`. The video ends up in `renders/`.
+If frames are missing it says how many, and `./run.sh video` makes just those. The video ends up in `renders/`.
 
 ## Change it and build it again
 

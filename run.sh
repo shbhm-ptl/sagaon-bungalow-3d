@@ -5,8 +5,8 @@
 #   ./run.sh blend      3D shapes -> bungalow_plan_a.blend
 #   ./run.sh open       open the model in Blender    (Mac)
 #   ./run.sh pictures   render pictures into renders/   e.g.  ./run.sh pictures --cam 10,21 --samples 512
-#   ./run.sh video mac  render the 2-minute walkthrough on the MacBook; on the Mac Mini use: ./run.sh video mini
-#   ./run.sh join       put the frames together into one video. With the Mini's name it copies its frames first: ./run.sh join mini
+#   ./run.sh video mac  render the 2-minute walkthrough. Up to three Macs can share it: ./run.sh video mac, video work, video mini
+#   ./run.sh join       put the frames together into one video. Name the other Macs or folders to copy frames from first: ./run.sh join mini ~/Downloads/video
 #   ./run.sh web        make the browser version, out/Sagaon_Bungalow_Plan_A.html
 #   ./run.sh all        model + blend + web
 set -e
@@ -34,7 +34,11 @@ case "$1" in
     if command -v caffeinate >/dev/null; then caffeinate -i -s -w $$ & fi   # keeps the Mac awake while this runs
     blender_run blender/video.py "$@" | grep --line-buffered -E '>>>|^Using|rror|Traceback|  File |Use:|not fully' ;;
   join)
-    mkdir -p renders/video; if [ -n "$2" ]; then rsync -a --include='f*.jpg' --exclude='*' "$2:code/sagaon-bungalow-3d/renders/video/" renders/video/; fi
+    shift; mkdir -p renders/video
+    for from in "$@"; do   # a folder on this Mac, or the network name of another Mac
+      if [ -d "$from" ]; then from="$from/"; else from="$from:code/sagaon-bungalow-3d/renders/video/"; fi
+      echo ">>> Copying frames from $from"; rsync -a --include='f*.jpg' --exclude='*' "$from" renders/video/
+    done
     blender_run blender/join.py | grep -E '>>>|rror' ; [ "$(uname)" != Darwin ] || open -R renders/Sagaon_Bungalow_Plan_A_walkthrough.mp4 2>/dev/null || true ;;
   web) python3 web/bake.py 01 && python3 web/patch.py light && node web/export.mjs && python3 web/pack.py ;;
   all) model/build.sh && blender_run blender/build_blend.py && "$0" web ;;
