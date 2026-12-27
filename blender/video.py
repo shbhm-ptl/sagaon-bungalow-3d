@@ -49,7 +49,7 @@ def key(i):
             for k in u.keyframe_points:k.interpolation='LINEAR'
     except Exception:pass
 def setup(i):
-    f=F[i];key(i);cam.data.angle=math.radians(f['fov']);S.view_settings.exposure=f['ev'];c.seed=i*7+1
+    f=F[i];key(i);cam.data.angle=math.radians(f['fov']);S.view_settings.exposure=f['ev'];c.seed=i*7+1+int(arg('seed',0))
     for o,l,a,b in doors:
         x=math.radians(a+(b-a)*f['door'])
         if abs(o.rotation_euler.z-x)>1e-6:o.matrix_world=Matrix.Translation(l)@Matrix.Rotation(x,4,'Z')

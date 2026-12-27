@@ -9,7 +9,7 @@ if miss:
     print(f'\n>>> {len(miss)} of {b-a} frames are still missing, the first one is {miss[0]}. Copy the other Mac\'s frames over, or run "./run.sh video" to make the rest here.');sys.exit(1)
 T=(b-a)/walk.FPS;ff=None if '--blender' in A else shutil.which('ffmpeg') or next((p for p in('/opt/homebrew/bin/ffmpeg','/usr/local/bin/ffmpeg') if os.path.exists(p)),None)
 if ff:   # a very light clean-up between frames, then fades at the two ends
-    v=f'hqdn3d=0.8:0.6:2.5:2.5,fade=t=in:d=0.6,fade=t=out:st={T-.9:.3f}:d=0.9,scale=in_range=pc:out_range=tv:out_color_matrix=bt709'
+    v=f'hqdn3d=1:0.8:4:4,fade=t=in:d=0.6,fade=t=out:st={T-.9:.3f}:d=0.9,scale=in_range=pc:out_range=tv:out_color_matrix=bt709'
     subprocess.run([ff,'-y','-loglevel','error','-framerate',str(walk.FPS),'-start_number',str(a),'-i',SRC+'/f%05d.jpg','-frames:v',str(b-a),'-vf',v,'-c:v','libx264','-preset','slow','-crf','16','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',OUT],check=True)
 else:
     import bpy
