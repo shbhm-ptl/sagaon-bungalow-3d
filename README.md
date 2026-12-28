@@ -19,6 +19,8 @@ Plan A of the new floor plans as a full 3D model: ground floor, upper floor with
 - Press `Z` and pick **Rendered** to see real light. Press `F12` to make a finished picture.
 - To look inside from above, untick **Roof and stair hall** and **Ceiling lights** in the list at the top right.
 
+**Online:** the latest version is always at https://claude.ai/artifact/LvHh1bgxxLZD9tEAjgm3QK (artifact id a14e56fe-c20b-4c1e-8825-c627eb19abe0). Every update goes to this same page, never a new one.
+
 **In a browser:** open `browser/Sagaon_Bungalow_Plan_A.html`.
 
 ## Make the 2-minute walkthrough video
