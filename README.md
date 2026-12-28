@@ -24,7 +24,16 @@ The house as a full 3D model: ground floor, upper floor with 3 bedrooms, and one
 
 **In a browser:** open `browser/Sagaon_Bungalow_Plan_10.html`.
 
-## Make the 2-minute walkthrough video
+## Film the quick walkthrough of Plan 10
+
+```
+./run.sh web     # only if out/ does not have the browser version yet
+./run.sh film
+```
+
+This films the browser version, not Blender: 2 minutes at 1280 x 720. It takes about an hour on a small computer without a graphics card and should be faster on a Mac. It needs Google Chrome, ffmpeg and `python3 -m pip install playwright`. Finished scenes are kept, so you can stop it and start it again. The video ends up in `renders/`. The camera path is the list at the top of `web/film.py`.
+
+## Make the 2-minute walkthrough video in full quality
 
 The camera walk is in `blender/walk.py`. Rendering takes many hours, so up to three Macs can share it, and each one can be stopped at any time. Finished frames are kept.
 
