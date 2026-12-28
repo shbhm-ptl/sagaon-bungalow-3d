@@ -5,7 +5,7 @@ Plan A of the new floor plans as a full 3D model: ground floor, upper floor with
 | File | What it is |
 |---|---|
 | `bungalow_plan_a.blend` | The finished model. Open it in Blender 5.3 or newer. Everything is inside the file. |
-| `plans/new_plan.json`, `plans/New_Plan.pdf` | The new plan (version 1), as numbers and as a drawing. `plans/NOTES.md` lists what was decided. |
+| `plans/new_plan.json`, `plans/New_Plan.pdf` | The new plan, as numbers and as drawings: floors, ground floor with sizes, heights and size check. `plans/NOTES.md` lists what was decided. |
 | `browser/Sagaon_Bungalow_New_Plan.html` | The new plan in 3D for any web browser. |
 | `browser/Sagaon_Bungalow_Plan_A.html` | The same house for any web browser, on a phone or computer. One file, nothing to install. |
 | `plans/plan_a.json` | The plan itself: walls, doors, windows, rooms and stairs, in inches. |

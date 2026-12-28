@@ -45,5 +45,5 @@ case "$1" in
   measure) blender_run blender/measure.py ;;
   web) python3 web/bake.py 01 && python3 web/patch.py light && node web/export.mjs && python3 web/pack.py ;;
   all) model/build.sh && blender_run blender/build_blend.py && "$0" web ;;
-  *) sed -n 2,13p "$0" ;;
+  *) sed -n 2,12p "$0" ;;
 esac
