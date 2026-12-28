@@ -1,5 +1,6 @@
 import {at,emit,box,loft,cyl,ball,tube,bar,plane,quad,grid,light,item,cur,mirrors,wp,rnd,seed,noise,sdf,smin,smax,ell,cap,renorm,asset,assetSize,cloth} from './geo.mjs';
-import {ROOMS,edges,FF,CH,frame} from './house.mjs';
+import {ROOMS,edges,FF,CH,HEAD,frame} from './house.mjs';
+const ROD=HEAD+11.5;   // height of the curtain rods
 const WARM=[1,.86,.70],P=Math.PI;
 // ---------- small helpers
 const wr=(k,a)=>(p,n)=>{const d=a*(noise(p[0]*.22+k,p[1]*.16,p[2]*.2)+.5*noise(p[0]*.5,p[1]*.45+k,p[2]*.4));return p.map((v,i)=>v+n[i]*d)};
@@ -16,8 +17,8 @@ export function tree(x,y,h,r,n=900,ps=.85){item('plant',17*ps,17*ps,{round:1,lea
 export function leaves(n,r,cz,rz,s,m){for(let i=0;i<n;i++){const a=rnd()*6.28,u=rnd()*2-1,q=Math.cbrt(.25+.75*rnd())*(1+.22*Math.sin(a*3+u*4)),c=Math.sqrt(1-u*u);leafCard(Math.cos(a)*c*q*r,Math.sin(a)*c*q*r,cz+u*q*rz,s*(.7+.6*rnd()),m)}}
 // ---------- drapes
 function curtain(w,h,m='curtain',k=0,side=1){const n=Math.round(w/3.1);const f=(u,v)=>{const g=1+.10*Math.sin(v*P)*(v<.5?1:.4),x=(u-.5)*w*g,a=1.35+.35*noise(u*9+k,v*2);return[x,2.9+a*Math.sin(u*n*2*P+.5*noise(v*2,k,u*4)),h*v+.6]};grid(n*10,14,f,m,{uv:(u,v)=>[u*w*2,v*h]})}
-export function drapes(id,only){const r=ROOMS[id];cur.g=r.f;cur.room=id;for(const e of edges(r.poly)){const ops=r.ops(e).filter(o=>(o.k==='w'||o.k==='sl')&&!o.vent);for(const o of ops){if(only&&!only(o,e))continue;const an=Math.atan2(e.d[1],e.d[0])*180/P;at(e.a[0],e.a[1],r.z,an,()=>{const y=5.4;const a=Math.max(2,o.u-17),b=Math.min(e.l-2,o.v+17);tube([[a,y,107.5],[b,y,107.5]],.6,'brass',{n:10,seg:2,sharp:1});ball(a,y,107.5,1.3,'brass',12);ball(b,y,107.5,1.3,'brass',12);
-  for(const[s,x]of[[-1,o.u-6.5],[1,o.v+6.5]]){const w=Math.min(17,s<0?(o.u+2-Math.max(1,x-9))*1:(Math.min(e.l-1,x+9)-o.v+2));if(w<6)continue;const cx=s<0?o.u+2-w/2:o.v-2+w/2;at(cx,2.4,0,0,()=>curtain(w,106.8,'curtain',o.u+s))}})}}}
+export function drapes(id,only){const r=ROOMS[id];cur.g=r.f;cur.room=id;for(const e of edges(r.poly)){const ops=r.ops(e).filter(o=>(o.k==='w'||o.k==='sl')&&!o.vent);for(const o of ops){if(only&&!only(o,e))continue;const an=Math.atan2(e.d[1],e.d[0])*180/P;at(e.a[0],e.a[1],r.z,an,()=>{const y=5.4;const a=Math.max(2,o.u-17),b=Math.min(e.l-2,o.v+17);tube([[a,y,ROD],[b,y,ROD]],.6,'brass',{n:10,seg:2,sharp:1});ball(a,y,ROD,1.3,'brass',12);ball(b,y,ROD,1.3,'brass',12);
+  for(const[s,x]of[[-1,o.u-6.5],[1,o.v+6.5]]){const w=Math.min(17,s<0?(o.u+2-Math.max(1,x-9))*1:(Math.min(e.l-1,x+9)-o.v+2));if(w<6)continue;const cx=s<0?o.u+2-w/2:o.v-2+w/2;at(cx,2.4,0,0,()=>curtain(w,ROD-.7,'curtain',o.u+s))}})}}}
 // ---------- living
 export function sofa(w,d,n,k=0){item('sofa',w,d,{n});const L=.0;for(const x of[4,w-4])for(const y of[4,d-4])cyl(x-w/2,y,0,4,.9,'brass',{n:12});box(-w/2+.5,.8,4,w/2-.5,d-1,10,'sofa',{r:1.6,seg:3,t:4});
   soft(-w/2,0,5,w/2,7.5,27,'sofa',.4,k,{t:4});const a=6.5;for(const s of[-1,1])soft(s*w/2,1,5,s*(w/2-a),d-.5,22,'sofa',.4,k+s,{t:4});

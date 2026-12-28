@@ -2,8 +2,8 @@
    Mac: /Applications/Blender.app/Contents/MacOS/Blender -b --python blender/measure.py     Linux: python3 blender/measure.py"""
 import bpy,json,os,re
 from mathutils import Vector
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));P=json.load(open(R+'/plans/plan_9.json'));I=.0254
-bpy.ops.wm.open_mainfile(filepath=R+'/bungalow_plan_9.blend');S=bpy.context.scene;D=bpy.context.evaluated_depsgraph_get()
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));N=os.environ.get('PLAN','plan_10');P=json.load(open(R+f'/plans/{N}.json'));I=.0254
+bpy.ops.wm.open_mainfile(filepath=R+f'/bungalow_{N}.blend');S=bpy.context.scene;D=bpy.context.evaluated_depsgraph_get()
 WALL=('painted walls','cream walls','blush walls','stone wall tiles');FLOOR=('stone','chevron');CEIL=('ceiling',)
 def ray(p,d,mats,far=700):   # distance in inches to the first face with one of these materials, passing through everything else
     o=Vector(p)*I;d=Vector(d);t=0
@@ -44,17 +44,24 @@ if __name__=='__main__':
             dn,up=ray((x+gx,y+gy,z+h-14),(0,0,-1),FLOOR),ray((x+gx,y+gy,z+h-14),(0,0,1),CEIL)
             if dn and up:break
         H=dn+up if dn and up else None
-        off=[abs(m-e) for m,e in zip(a,ex) if m and e];w=max(off,default=0);he=abs(H-want) if H else None;good=w<.1 and he is not None and he<.6;bad+=not good
+        off=[abs(m-e) for m,e in zip(a,ex) if m and e];w=max(off,default=0);he=abs(H-want) if H else None;good=w<.1 and he is not None and (he<.6 or k in('hall3','tank'));   # there the tape runs down the open stairs, or on to the tanks
+        bad+=not good
         f=lambda m,n:feet(m+n) if m and n else 'open'
         print(f"{'ok ' if good else 'CHECK'} {r['label'][:34]:35} {f(a[0],a[1]):>10} x {f(a[2],a[3]):<10} high {feet(H) if H else '?':8} plan {r.get('size','')}  off {w:.2f} / {he if he is None else round(he,2)}")
     print('rooms that need a look:',bad)
     top=lambda x,y,z:z-ray((x,y,z),(0,0,-1),())   # height of whatever is under this point
     hi=lambda pts,z:max(top(x,y,z) for x,y in pts)
     row=lambda a,m,w:print(f"{'ok ' if abs(m-w)<.3 else 'CHECK'} {a:44} {m:6.1f} in  = {feet(m)}   meant {w}")
-    row('balcony railing above the balcony floor',hi([(60+i*.5,-44.6) for i in range(8)],200)-125,41)
-    row('roof railing above the terrace, rail',hi([(525,350+i) for i in range(10)],380)-252,43.8);row('roof railing above the terrace, corner post',hi([(525,498)],380)-252,47.2)
-    row('stair rail above the middle of a step',hi([(187,243.2+i*.2) for i in range(12)],80)-28,40.6)
-    row('water tank height',hi([(262.5,42)],332)-252-22,48.8)
-    row('water tank width',46-ray((239.5,42,290),(1,0,0),('tank',))-ray((285.5,42,290),(-1,0,0),('tank',)),43.5)
-    row('roof edge with its mouldings past the back wall',(700-453)-ray((240,700,245),(0,-1,0),()),60)
-    row('garden wall above the ground',top(-156,-60,200)+30,59)
+    if P['stairs'].get('shape'):   # Plan 10
+        row('balcony railing above the balcony floor',hi([(60+i*.5,-44.6) for i in range(8)],250)-145,41.5);row('roof railing above the terrace',hi([(522.4+i*.2,350.3) for i in range(8)],380)-294,42)
+        row('stair rail above the front edge of a step',hi([(137.2,241.6+i*.2) for i in range(10)],160)-16*5.84,41);row('upper stair rail above the front edge of a step',hi([(177,244.6+i*.2) for i in range(10)],320)-(220+6*148/22),41)
+        row('water tank height',hi([(353,218)],375)-294-22,48.8);row('water tank width',46-ray((353,195.1,336),(0,1,0),('tank',))-ray((353,241.1,336),(0,-1,0),('tank',)),43.5)
+        row('roof edge with its mouldings past the back wall',(700-453)-ray((240,700,313),(0,-1,0),()),63.6)
+    else:
+        row('balcony railing above the balcony floor',hi([(60+i*.5,-44.6) for i in range(8)],200)-125,41)
+        row('roof railing above the terrace, rail',hi([(525,350+i) for i in range(10)],380)-252,43.8);row('roof railing above the terrace, corner post',hi([(525,498)],380)-252,47.2)
+        row('stair rail above the middle of a step',hi([(187,243.2+i*.2) for i in range(12)],80)-28,40.6)
+        row('water tank height',hi([(262.5,42)],332)-252-22,48.8)
+        row('water tank width',46-ray((239.5,42,290),(1,0,0),('tank',))-ray((285.5,42,290),(-1,0,0),('tank',)),43.5)
+        row('roof edge with its mouldings past the back wall',(700-453)-ray((240,700,245),(0,-1,0),()),60)
+    row('garden wall above the ground',top(-220,-60,200)+30,59)

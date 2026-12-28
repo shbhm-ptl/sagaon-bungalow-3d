@@ -26,7 +26,7 @@ else:
     from scipy.ndimage import gaussian_filter as G
     AW,AH=j['atlas'];RN=j['roomNames'];names=[m['n'] for m in j['mats']];L=np.load('out/lm0.npy').reshape(AH,AW,3);done=set()
     for p in P:
-        if RN[p['r']] not in('closet5','closet4','store','storage') or names[p['m']]!='paint':continue
+        if RN[p['r']] not in('closet5','closet4','closet3','store','storage','tank','hall3') or names[p['m']]!='paint':continue
         u=V[p['v0']:p['v0']+p['n'],8:10]
         if u[:,0].max()<0:continue
         x0,y0=np.floor(u.min(0)*[AW,AH]).astype(int);x1,y1=np.ceil(u.max(0)*[AW,AH]).astype(int);k=(x0,y0,x1,y1)

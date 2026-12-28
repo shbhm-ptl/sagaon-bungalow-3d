@@ -86,12 +86,19 @@ VIEWS['north']=lambda p:(p[:,1],p[:,2],-p[:,0]);VIEWS['east']=lambda p:(p[:,0],p
 HI=dict(edge=('north',-400),balc=('north',-400),eave=('north',-400),stair=('east',215))   # close views for the details
 for n,(sd,nr) in dict(oD1=('front',-1),oD4=('back',-453.2),oSD1=('front',-7),oSD2=('back',-460.5),oW1=('front',-4),oW2=('left',-4),oW3=('back',-457),oV1=('left',-4),oW4=('left',88)).items():HI[n]=(sd,nr)
 BOX=dict(edge=(430,528,228,303),balc=(448,512,98,172),eave=(-98,112,232,372),stair=(88,290,-8,262),oD1=(203,277,-3,117),oD4=(-344,-295,-3,90),oSD1=(46,152,123,232),oSD2=(-112,-26,123,232),oW1=(43,155,28,104),oW2=(-416,-328,28,104),oW3=(-273,-207,28,104),oV1=(-285,-243,58,104),oW4=(-287,-241,274,346),top=(-90,570,-100,520),front=(-90,570,-34,452),back=(-570,90,-34,452),left=(-545,126,-34,452),right=(-126,545,-34,452),A=(-126,545,-34,452),C=(-126,545,-34,452),B=(-90,570,-34,452),D=(-90,570,-34,452))
+P10=J['plan'].startswith('Plan 10')
+if P10:   # higher rooms, two different staircases, Roof 5
+    SECT=dict(A=('north',256),B=('east',218),C=('north',400),D=('east',370));HI=dict(edge=('north',-400),balc=('north',-400),stair=('east',218),top=('north',-256))
+    for n,(sd,nr) in dict(oD1=('front',-3),oD4=('back',-453.2),oD5=('back',-300.2),oSD1=('front',-7),oSD2=('back',-460.5),oW1=('front',-4),oW2=('left',-4),oW3=('back',-457),oV1=('left',-4),oW4=('left',54)).items():HI[n]=(sd,nr)
+    HI['roomtop']=HI.pop('top');Z0,Z1=-34,460
+    BOX=dict(edge=(430,528,270,345),balc=(448,528,116,192),stair=(0,300,-8,302),roomtop=(64,216,366,452),oD1=(203,277,-3,137),oD4=(-344,-295,-3,102),oD5=(-360,-228,291,386),oSD1=(46,152,143,257),oSD2=(-112,-26,143,257),oW1=(43,155,29,110),oW2=(-416,-328,29,110),oW3=(-273,-207,29,110),oV1=(-285,-243,67,110),oW4=(-262,-224,326,371),
+        top=(-90,570,-100,520),front=(-90,570,Z0,Z1),back=(-570,90,Z0,Z1),left=(-545,126,Z0,Z1),right=(-126,545,Z0,Z1),A=(-126,545,Z0,Z1),C=(-126,545,Z0,Z1),B=(-90,570,Z0,Z1),D=(-90,570,Z0,Z1))
 def make(which):
     for n in which:
         u0,u1,v0,v1=BOX[n]
         if n in SECT:
             side,at=SECT[n];view(n,side,u0,u1,v0,v1,near=(-at if side=='north' else at),shadow=False,groups=('gf','ff','roof','doorL','doorR'))
         elif n=='top':view(n,n,u0,u1,v0,v1,groups=('roof',))
-        elif n in HI:side,near=HI[n];view(n,side,u0,u1,v0,v1,near=near,r=26,shadow=False)
+        elif n in HI:side,near=HI[n];view(n,side,u0,u1,v0,v1,near=near,r=26 if (u1-u0)*(v1-v0)<2e4 else 11,shadow=False)
         else:view(n,n,u0,u1,v0,v1)
 if __name__=='__main__':make(sys.argv[1:] or list(BOX))

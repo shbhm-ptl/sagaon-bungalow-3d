@@ -1,3 +1,35 @@
+# Plan 10, version 1: what was decided and what the engineer needs to know
+
+**Decided**
+
+- Ground floor: walls, doors, windows and stairs exactly as in the engineer's drawing. Upper floor: Plan 10, three suites.
+- Ceilings 11'-6" clear on both floors, so floor to floor is 12'-2". Doors 8'-0", big windows and sliding doors up to 8'-8".
+- Roof 5: flat terrace with a deep molded edge, stair room and tank room under one tiled roof, open frame in front. The edge steps back only at the front, over the entrance. Left, back and right are straight.
+- Balcony style 1 (stone posts, glass, terracotta corner panels, wood handrail) is used until one is picked.
+- The space under the engineer's stairs is closed: storage and the electrical cupboard, doors facing the passage.
+
+**For the engineer**
+
+- Is 11'-6" the clear height, or floor to floor?
+- The long flight of the engineer's stairs has 18 steps without a landing. The Maharashtra rules (UDCPR 9.29.3) say at most 15.
+- A beam of 22'-9" across the living room carries the wall between bedroom 5 and the stairs.
+- The waste pipe of bathroom 5 has to cross under its floor to the left wall, above the foot of the stairs. Lower the slab there, or cover the pipe.
+- Bathroom 1: his label says 8'-3", his drawing measures 7'-9".
+- Two 1,000 litre tanks stand in the tank room, about 2 tonnes when full.
+- The rest (areas, rule check, beams, open questions) is on sheets A-00 and A-09 of `Plan_10.pdf`.
+
+## Plans 10, 11 and 12 (28 December 2026)
+
+Asked for: the ground floor exactly as in the engineer's PDF, an upper floor designed on top of it, 11'-6" ceilings, a roof between the big one in the reference photo and the small flat one from the start, and balconies inspired by a second photo (terracotta screens, wood, glass), not copied.
+
+- Ground floor walls, doors, windows and stairs are traced from the engineer's PDF. Porch, terrace and furniture are added.
+- 11'-6" is taken as clear height, so floor to floor is 12'-2". The engineer's 25 steps then become 5.84" high.
+- The upper floor covers the foot of the engineer's stairs. That corner, 4'-5½" x 8'-0", becomes bathroom 5 or storage 2. The stairs to the roof turn back over the first flight: 22 steps of 6¾".
+- Plan 10: three suites with three walk-in closets. Plan 11: family lounge in front, all bedrooms above ground floor rooms. Plan 12: one main suite with a long dressing room.
+- In Plans 10 and 12 a 22'-9" beam has to carry a wall across the living room.
+- The engineer's label for bathroom 1 says 8'-3", his drawing measures 7'-9".
+- Plan 10 was picked the same day.
+
 # Plan 9, version 3: what was decided and what the engineer needs to know
 
 **Rooms**
@@ -50,15 +82,3 @@
 - The pooja has no window. A small vent high up in the back wall would let the lamp and incense smoke out.
 - The upper hall is only 3'-3" (0.99 m) wide in front of the pooja and storage 2. The rule for corridors is 1.0 m. Making the pooja and walk-in closet 3 between 6 and 9 inches shorter gives 3'-9" or 4'-0".
 - Position and size of the rain tank. It needs the plot survey.
-
-## Plans 10, 11 and 12 (28 December 2026)
-
-Asked for: the ground floor exactly as in the engineer's PDF, an upper floor designed on top of it, 11'-6" ceilings, a roof between the big one in the reference photo and the small flat one from the start, and balconies inspired by a second photo (terracotta screens, wood, glass), not copied.
-
-- Ground floor walls, doors, windows and stairs are traced from the engineer's PDF. Porch, terrace and furniture are added.
-- 11'-6" is taken as clear height, so floor to floor is 12'-2". The engineer's 25 steps then become 5.84" high.
-- The upper floor covers the foot of the engineer's stairs. That corner, 4'-5½" x 8'-0", becomes bathroom 5 or storage 2. The stairs to the roof turn back over the first flight: 22 steps of 6¾".
-- Plan 10: three suites with three walk-in closets. Plan 11: family lounge in front, all bedrooms above ground floor rooms. Plan 12: one main suite with a long dressing room.
-- In Plans 10 and 12 a 22'-9" beam has to carry a wall across the living room.
-- The engineer's label for bathroom 1 says 8'-3", his drawing measures 7'-9".
-- Open: which plan, which balcony style, and whether 11'-6" is clear height or floor to floor.

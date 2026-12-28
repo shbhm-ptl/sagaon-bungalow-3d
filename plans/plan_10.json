@@ -1,0 +1,189 @@
+{
+ "name": "Plan 10",
+ "version": 1,
+ "date": "28 Dec 2026",
+ "units": "inches; x = right on the sheet (south), y = up on the sheet (east, rear), z = up",
+ "history": [[1, "28 Dec 2026", "Engineer's ground floor, 11'-6\" ceilings, Roof 5"]],
+ "floors": {"gf": 0, "ff": 146, "tf": 294},
+ "ceilings": {
+  "note": "clear height. Above the ground floor 8 inches: plaster, 5 inch slab, floor. Above the upper floor 10 inches: plaster, 5 inch slab, 4 inches of waterproofing with slope, tile",
+  "gf": 138,
+  "ff": 138,
+  "tf": 94
+ },
+ "heights": {"door": 96, "sill": 36, "head": 104, "vent": 74},
+ "screen": true,
+ "stairs": {
+  "note": "ground to upper floor as the engineer drew it: 6 steps along the left wall, a corner landing, 17 steps along the back wall, 25 risers. Upper floor to roof: U shape in the same place, 11 risers, landing, 11 risers. Treads 10 inches",
+  "shape": "L+U",
+  "void": [67, 195, 227, 291],
+  "first": {"x": [9, 57], "y": [183, 243], "risers": 25, "tread": 10, "treads": [6, 17]},
+  "second": {"front": [195, 240], "back": [246, 291], "x": [127, 227], "landing": [67, 127], "risers": 22, "tread": 10}
+ },
+ "walls": {
+  "gf": [
+   ["Front", "x", 0, 480, 0, 9, [["w", 51, 147], ["main", 210, 270], ["w", 333, 429]]],
+   ["Rear", "x", 0, 480, 444, 9, [["w", 51, 147], ["w", 210, 270], ["D2", 300, 339], ["w", 369, 441]]],
+   ["North", "y", 9, 444, 0, 9, [["w", 51, 147], ["w", 249, 279], ["w", 336, 408]]],
+   ["South A", "y", 9, 162, 471, 9, []],
+   ["South B", "y", 291, 444, 471, 9, [["w", 336, 408]]],
+   ["Duct outer", "y", 162, 291, 474, 6, []],
+   ["Bed1/stairs", "x", 9, 234, 291, 9, []],
+   ["Bed1/dining", "y", 300, 444, 189, 9, [["D2", 300, 339]]],
+   ["Living/Bed2", "y", 9, 174, 282, 9, []],
+   ["Living/basin", "y", 222, 300, 282, 9, []],
+   ["Toilet/powder", "x", 291, 441, 222, 9, []],
+   ["Passage/toilet", "y", 162, 222, 333, 9, []],
+   ["Bed2 rear", "x", 291, 471, 153, 9, [["D2", 291, 330], ["D3", 342, 372]]],
+   ["Basin/powder", "y", 231, 291, 339, 9, [["D3", 261, 291]]],
+   ["Powder/kitchen", "x", 339, 471, 291, 9, []],
+   ["Duct inner", "y", 162, 291, 441, 9, [["w", 177, 207], ["w", 246, 276]]]
+  ],
+  "ff": [
+   ["Front", "x", 0, 480, 0, 9, [["sl", 51, 147], ["sl", 333, 429]]],
+   ["Rear", "x", 0, 480, 444, 9, [["sl", 33, 105], ["w", 240, 270], ["w", 363, 435]]],
+   ["North", "y", 9, 444, 0, 9, [["w", 51, 147], ["w", 249, 279], ["w", 336, 408]]],
+   ["South A", "y", 9, 162, 471, 9, []],
+   ["South B", "y", 291, 444, 471, 9, [["sl", 303, 399]]],
+   ["Duct outer", "y", 162, 291, 474, 6, []],
+   ["Duct inner", "y", 162, 291, 441, 9, [["w", 177, 207], ["w", 246, 276]]],
+   ["Toilet/bath", "x", 291, 441, 222, 9, []],
+   ["Passage", "y", 162, 222, 333, 9, []],
+   ["Lobby/FR", "y", 9, 174, 282, 9, [["open", 101, 131]]],
+   ["FR rear", "x", 291, 471, 153, 9, [["D2", 291, 330], ["D3", 342, 372]]],
+   ["Bed5/stairs", "x", 9, 200.5, 190.5, 4.5, [["D3", 14, 44]]],
+   ["Bath5/stairs", "y", 195, 291, 62.5, 4.5, []],
+   ["Bed5/closets", "y", 9, 190.5, 196, 4.5, [["open", 23, 53], ["D2", 150.5, 189.5]]],
+   ["Closet/closet", "x", 200.5, 282, 77, 4.5, []],
+   ["Closet/hall", "x", 200.5, 282, 145, 4.5, []],
+   ["Store/stairs", "x", 9, 234, 291, 9, []],
+   ["Store/pooja", "y", 300, 444, 120, 9, [["D2", 304, 343]]],
+   ["Pooja front", "x", 129, 282, 348, 4.5, [["open", 141, 177]]],
+   ["Pooja/closet", "y", 352.5, 444, 189, 9, []],
+   ["Hall/bed3", "y", 222, 444, 282, 9, [["D2", 302, 341], ["open", 384, 414]]],
+   ["Bed3/bath", "x", 291, 471, 291, 9, [["D3", 300, 330]]]
+  ],
+  "tf": [
+   ["Hall left", "y", 186, 300, 58, 9, [["w", 228, 258, 36, 72]]],
+   ["Hall front", "x", 67, 375, 186, 9, []],
+   ["Hall rear", "x", 67, 375, 291, 9, [["D2", 236, 275, 0, 84], ["D2", 293, 332, 0, 84]]],
+   ["Hall/tank", "y", 195, 291, 282, 9, []],
+   ["Hall right", "y", 186, 300, 375, 9, [["w", 228, 258, 36, 72]]]
+  ]
+ },
+ "doors": {
+  "gf": [[188.4, 302.4, 180, 36.5], [293.2, 152.6, -90, 36.5], [344.2, 162.6, 90, 27.8], [348.4, 288.6, 0, 27.8]],
+  "ff": [
+   [329.4, 153, 270, 36.6],
+   [342.6, 162, 90, 27.6],
+   [14.6, 195.0, 90, 27.6],
+   [196, 188.9, 180, 36.6],
+   [120, 304.6, 180, 36.6],
+   [291, 340.4, 0, 36.6],
+   [300.6, 291, 270, 27.6]
+  ],
+  "tf": []
+ },
+ "rooms": {
+  "living": {
+   "f": "gf",
+   "label": "Living room",
+   "size": "22'-9\" x 23'-6\" with the stairs",
+   "poly": [
+    [9, 9],
+    [282, 9],
+    [282, 174],
+    [291, 174],
+    [291, 162],
+    [333, 162],
+    [333, 222],
+    [282, 222],
+    [282, 300],
+    [234, 300],
+    [234, 291],
+    [227, 291],
+    [9, 291],
+    [9, 180]
+   ],
+   "open": [8],
+   "bare": [11, 12],
+   "sky": [67, 195, 227, 291]
+  },
+  "kitchen": {
+   "f": "gf",
+   "label": "Kitchen and dining",
+   "size": "22'-9\" x 12'-0\"",
+   "poly": [[198, 300], [234, 300], [282, 300], [291, 300], [291, 231], [339, 231], [339, 300], [471, 300], [471, 444], [198, 444]],
+   "open": [1]
+  },
+  "bed1": {"f": "gf", "label": "Bedroom 1", "size": "15'-0\" x 12'-0\"", "poly": [[9, 300], [189, 300], [189, 444], [9, 444]], "wall": "cream"},
+  "bed2": {"f": "gf", "label": "Bedroom 2", "size": "15'-0\" x 12'-0\"", "poly": [[291, 9], [471, 9], [471, 153], [291, 153]], "wall": "blush"},
+  "toilet": {"f": "gf", "label": "Bathroom 2", "size": "8'-3\" x 5'-0\"", "poly": [[342, 162], [441, 162], [441, 222], [342, 222]], "bath": 1},
+  "powder": {"f": "gf", "label": "Bathroom 1", "size": "7'-9\" x 5'-0\"", "poly": [[348, 231], [441, 231], [441, 291], [348, 291]], "bath": 1},
+  "lobby": {
+   "f": "ff",
+   "label": "Upper hall",
+   "size": "4'-0\" to 4'-7\" wide",
+   "poly": [
+    [200.5, 149.5],
+    [282, 149.5],
+    [282, 174],
+    [291, 174],
+    [291, 162],
+    [333, 162],
+    [333, 222],
+    [282, 222],
+    [282, 348],
+    [129, 348],
+    [129, 300],
+    [234, 300],
+    [234, 291],
+    [227, 291],
+    [227, 195],
+    [200.5, 195]
+   ],
+   "open": [13, 14]
+  },
+  "bed5": {"f": "ff", "label": "Bedroom 5", "size": "15'-7\" x 15'-1½\"", "poly": [[9, 9], [196, 9], [196, 190.5], [9, 190.5]], "wall": "blush"},
+  "closet5": {"f": "ff", "label": "Walk-in closet 5", "size": "6'-9½\" x 5'-8\"", "poly": [[200.5, 9], [282, 9], [282, 77], [200.5, 77]], "plain": 1},
+  "closet4": {"f": "ff", "label": "Walk-in closet 4", "size": "6'-9½\" x 5'-3½\"", "poly": [[200.5, 81.5], [282, 81.5], [282, 145], [200.5, 145]], "plain": 1},
+  "bath5": {"f": "ff", "label": "Bathroom 5", "size": "4'-5½\" x 8'-0\"", "poly": [[9, 195], [62.5, 195], [62.5, 291], [9, 291]], "bath": 1},
+  "store": {"f": "ff", "label": "Storage 2", "size": "9'-3\" x 12'-0\"", "poly": [[9, 300], [120, 300], [120, 444], [9, 444]], "plain": 1},
+  "pooja": {"f": "ff", "label": "Pooja", "size": "5'-0\" x 7'-7½\"", "poly": [[129, 352.5], [189, 352.5], [189, 444], [129, 444]]},
+  "bed3": {"f": "ff", "label": "Bedroom 3", "size": "15'-0\" x 12'-0\"", "poly": [[291, 300], [471, 300], [471, 444], [291, 444]]},
+  "closet3": {"f": "ff", "label": "Walk-in closet 3", "size": "7'-0\" x 7'-7½\"", "poly": [[198, 352.5], [282, 352.5], [282, 444], [198, 444]], "plain": 1},
+  "bath3": {"f": "ff", "label": "Bathroom 3", "size": "12'-6\" x 5'-0\"", "poly": [[291, 231], [441, 231], [441, 291], [291, 291]], "bath": 1},
+  "bed4": {"f": "ff", "label": "Bedroom 4", "size": "15'-0\" x 12'-0\"", "poly": [[291, 9], [471, 9], [471, 153], [291, 153]], "wall": "cream"},
+  "toilet2": {"f": "ff", "label": "Bathroom 4", "size": "8'-3\" x 5'-0\"", "poly": [[342, 162], [441, 162], [441, 222], [342, 222]], "bath": 1},
+  "hall3": {
+   "f": "tf",
+   "label": "Stair room",
+   "size": "4'-7\" x 8'-0\" plus the stairs",
+   "poly": [[67, 195], [282, 195], [282, 291], [67, 291]],
+   "plain": 1,
+   "floor": [[227, 195, 282, 291]],
+   "sky": [104, 204, 204, 282]
+  },
+  "tank": {"f": "tf", "label": "Tank room", "size": "7'-0\" x 8'-0\"", "poly": [[291, 195], [375, 195], [375, 291], [291, 291]], "plain": 1}
+ },
+ "balcony": 1,
+ "roof": {
+  "note": "style 5: flat terrace with a deep stone edge, stair room and tank room on top under one tiled roof, open frame in front. The roof edge steps back only at the front, over the entrance. Left, back and right are straight",
+  "style": 5,
+  "straight": true,
+  "skylight": [104, 204, 204, 282],
+  "tanks": [[353, 218], [353, 266.5]],
+  "solar": {"at": [[290, 350], [410, 350], [-34, 350], [80, 350]], "each": 3, "size": [44.6, 89.7], "tilt": 19},
+  "pipes": [[-2.8, 190], [-2.8, 288], [204, 455.8], [276, 455.8]]
+ },
+ "rain": {
+  "note": "underground rain tank in the left yard, inside size 6'-4\" x 11'-8\" x 5'-0\" deep, 5'-0\" clear of the terrace wall",
+  "box": [-202, 300, -126, 440],
+  "filter": [-164, 464],
+  "pit": [-164, 590]
+ },
+ "cupboard": {
+  "note": "the space under the stairs is closed and used for the electrical cupboard, doors facing the passage: meter, inverter and batteries, internet box; one vertical cable pipe from here to the roof",
+  "at": [217, 243, 291]
+ }
+}

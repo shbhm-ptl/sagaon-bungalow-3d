@@ -1,13 +1,14 @@
 # Sagaon bungalow in 3D
 
-The house as a full 3D model: ground floor, upper floor with 3 bedrooms, and one staircase that goes up to the roof terrace. The current plan is **Plan 9** with **Roof 3**. Plans A to H came before it.
+The house as a full 3D model: ground floor, upper floor with 3 bedrooms, and one staircase that goes up to the roof terrace. The current plan is **Plan 10** with **Roof 5** and balcony style 1: the engineer's own ground floor, 11'-6" ceilings and three suites upstairs. Plan 9 and Plans A to H came before it.
 
 | File | What it is |
 |---|---|
 | `bungalow_plan_a.blend` | The finished model of Plan A. Open it in Blender 5.3 or newer. Everything is inside the file. |
-| `plans/plan_9.json`, `plans/Plan_9.pdf` | Plan 9, as numbers and as a set of ten drawing sheets for the engineer (list below). `plans/NOTES.md` lists what was decided. |
-| `browser/Sagaon_Bungalow_Plan_9.html` | Plan 9 in 3D for any web browser. |
-| `browser/Sagaon_Bungalow_Plan_A.html` | Plan A in 3D for any web browser, on a phone or computer. One file, nothing to install. |
+| `plans/plan_10.json`, `plans/Plan_10.pdf` | Plan 10, as numbers and as a set of ten drawing sheets for the engineer (list below). `plans/NOTES.md` lists what was decided. |
+| `browser/Sagaon_Bungalow_Plan_10.html` | Plan 10 in 3D for any web browser, on a phone or computer. One file, nothing to install. |
+| `plans/plan_9.json`, `plans/Plan_9.pdf`, `browser/Sagaon_Bungalow_Plan_9.html` | Plan 9, the same three things. |
+| `browser/Sagaon_Bungalow_Plan_A.html` | Plan A in 3D for any web browser. |
 | `plans/plan_a.json` | The plan itself: walls, doors, windows, rooms and stairs, in inches. |
 
 ## Look at it
@@ -21,7 +22,7 @@ The house as a full 3D model: ground floor, upper floor with 3 bedrooms, and one
 
 **Online:** the latest version is always at https://claude.ai/artifact/LvHh1bgxxLZD9tEAjgm3QK (artifact id a14e56fe-c20b-4c1e-8825-c627eb19abe0). Every update goes to this same page, never a new one.
 
-**In a browser:** open `browser/Sagaon_Bungalow_Plan_A.html`.
+**In a browser:** open `browser/Sagaon_Bungalow_Plan_10.html`.
 
 ## Make the 2-minute walkthrough video
 
@@ -45,29 +46,29 @@ If frames are missing it says how many, and `./run.sh video` makes just those. T
 
 ## The drawing set
 
-`plans/Plan_9.pdf` has ten sheets in A1. The scales also work on A3, at half the size: 1:50 becomes 1:100.
+`plans/Plan_10.pdf` has ten sheets in A1. The scales also work on A3, at half the size: 1:50 becomes 1:100.
 
 | Sheet | Drawing |
 |---|---|
 | A-00 | Cover, areas and main sizes |
 | A-01 | Ground floor plan, furniture, room list, doors and windows |
 | A-02 | Upper floor plan, the same |
-| A-03 | Roof plan: slopes, drains, solar panels, tank room |
+| A-03 | Roof plan: terrace, drains, solar panels, stair room, tank room |
 | A-04 | Elevations: front, back, left, right |
 | A-05 | Sections: four cuts through the house |
-| A-06 | Stairs, roof edge, balcony edge, tiled slope, floor layers |
+| A-06 | Stairs, roof edge, balcony edge, open frame, floor layers |
 | A-07 | Doors and windows |
 | A-08 | Water, waste, rain and power |
 | A-09 | Points for the engineer: rule check, beams to plan, open questions |
 
-`./run.sh drawings` makes it again after a change. The elevations and sections are drawn from the 3D model, the plans and lists from `plans/plan_9.json`, so they always match. The version number and the list of versions are in `plans/plan_9.json` too: raise them with every change. The cover picture is `tools/drawings/cover.jpg`, rendered in Blender.
+`./run.sh drawings` makes it again after a change. The elevations and sections are drawn from the 3D model, the plans and lists from `plans/plan_10.json`, so they always match. The version number and the list of versions are in `plans/plan_10.json` too: raise them with every change. The furniture in the plans comes from `plan10()` in `tools/drawings/options.py`, the sheets from `tools/drawings/set10.py`. The cover picture is `tools/drawings/cover_10.jpg`, rendered in Blender.
 
-## Plans 10, 11 and 12 (being decided)
+## Plans 11 and 12
 
-`plans/Plans_10_11_12.pdf` shows three upper floors on the engineer's own ground floor, with 11'-6" ceilings, Roof 5 and three balcony styles. They are drawings and pictures only. The 3D page and the main plan data stay on Plan 9 until one is picked.
+`plans/Plans_10_11_12.pdf` shows three upper floors on the engineer's own ground floor, with 11'-6" ceilings, Roof 5 and three balcony styles. Plan 10 was picked from these on 28 December 2026. Plans 11 and 12 are drawings only.
 
 - `./run.sh options` draws the sheets again (`tools/drawings/options.py`, plan pictures in `out/drawings/options/`).
-- The outside pictures in `tools/drawings/pictures/` are rendered in Blender. To build that model: `FOR=blender CEIL=138 ROOF=5 BALCONY=1 node model/scene.mjs`, then `BLEND=/tmp/look.blend python3 blender/build_blend.py`. `CEIL` is the ceiling height in inches, `BALCONY` is 1, 2 or 3.
+- To see another balcony style on Plan 10, put `BALCONY=2` or `BALCONY=3` in front of `./run.sh model`.
 
 ## Change it and build it again
 
@@ -76,10 +77,10 @@ The same commands work on a Mac and on a Linux machine without a screen, so the 
 ```sh
 ./run.sh setup                                  # once
 ./run.sh model                                  # plan -> 3D shapes, with checks for overlaps and blocked doors
-./run.sh blend                                  # 3D shapes -> bungalow_plan_a.blend
+./run.sh blend                                  # 3D shapes -> bungalow_plan_10.blend
 ./run.sh pictures --cam 10,21 --samples 512     # pictures into renders/, uses the Mac's graphics chip
 ./run.sh web                                    # the browser version (see the note)
-./run.sh drawings                               # the drawing set, plans/Plan_9.pdf
+./run.sh drawings                               # the drawing set, plans/Plan_10.pdf
 ```
 
 Note: `./run.sh web` works out the light with Embree and has only been run on Linux so far.
@@ -99,14 +100,14 @@ Note: `./run.sh web` works out the light with Embree and has only been run on Li
 
 Nothing is ever called "new". Plans, roofs and rooms have a number that stays the same, and each change to a plan raises its version.
 
-- Ground floor: Bedroom 1 (back left), Bedroom 2 (front right), Bathroom 1 (guests, also for bedroom 1), Bathroom 2 (bedroom 2), Storage 1.
+- Ground floor: Bedroom 1 (back left), Bedroom 2 (front right), Bathroom 1 (guests, also for bedroom 1), Bathroom 2 (bedroom 2). Plan 9 also has Storage 1; in Plan 10 the space under the stairs is closed and used instead.
 - Upper floor: Bedroom 3 (back right), Bedroom 4 (front right), Bedroom 5 (front left), Storage 2 (back left), pooja. A bathroom, walk-in closet or balcony has the number of its bedroom. Balcony 6 is the one at storage 2.
 
 ## What to keep in mind
 
 - This is for choosing a layout. An engineer still has to check the structure: the floor over the living room, the stair openings, the balconies and the roof.
-- Plan 9 is what gets built by default. For Plan A, put `PLAN=plan_a` in front of the command, for example `PLAN=plan_a ./run.sh model`. The Blender file, the pictures and the video in this folder are still Plan A. They will be made again when the plan is settled.
-- Roof ideas: put `ROOF=1` to `ROOF=4` in front of the command to try a sloped roof (1 full slope, 2 slope round the edge, 3 front slope with a pediment, 4 slope above an open terrace) or Roof 5 (`ROOF=5`, middle-size edge over each balcony and a small tiled room on top). Without it you get Roof 3, the one that was picked.
+- Plan 10 is what gets built by default. For another plan, put `PLAN=plan_9` or `PLAN=plan_a` in front of the command, for example `PLAN=plan_9 ./run.sh model`. The Blender file, the pictures and the video in this folder are still Plan A. They will be made again when the plan is settled.
+- Roof ideas: put `ROOF=1` to `ROOF=4` in front of the command to try a sloped roof (1 full slope, 2 slope round the edge, 3 front slope with a pediment, 4 slope above an open terrace) or Roof 5 (`ROOF=5`, middle-size edge over each balcony and a small tiled room on top). Without it you get the roof of the plan: Roof 5 in Plan 10, Roof 3 in Plan 9. `straight` in the plan file makes the left, back and right edges one straight line, with a step only at the front.
 - The look of the outside is a first idea based on the reference photo.
 
 ## Credits

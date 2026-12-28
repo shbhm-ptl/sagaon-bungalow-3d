@@ -1,11 +1,11 @@
-"""Builds bungalow_plan_9.blend (or PLAN=plan_a: bungalow_plan_a.blend) from the model files in out/ (made by model/scene.mjs).
+"""Builds bungalow_plan_10.blend (or PLAN=plan_a: bungalow_plan_a.blend) from the model files in out/ (made by model/scene.mjs).
    Mac:    /Applications/Blender.app/Contents/MacOS/Blender -b --python blender/build_blend.py
    Linux:  python3 blender/build_blend.py       (pip install bpy)"""
 import bpy,json,os,sys,math,time
 import numpy as np
 from mathutils import Matrix,Vector
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE);sys.path[:0]=[HERE,ROOT+'/tools'];import assets,polyhaven,looks
-IN=.0254;OUT=os.environ.get('BLEND') or ROOT+'/bungalow_'+os.environ.get('PLAN','plan_9')+'.blend';t0=time.time();log=lambda *a:print(f'[{time.time()-t0:5.0f}s]',*a,flush=True)
+IN=.0254;OUT=os.environ.get('BLEND') or ROOT+'/bungalow_'+os.environ.get('PLAN','plan_10')+'.blend';t0=time.time();log=lambda *a:print(f'[{time.time()-t0:5.0f}s]',*a,flush=True)
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;S.name='Plan A'
 J=json.load(open(ROOT+'/out/blender/scene.json'));V=np.fromfile(ROOT+'/out/blender/v.bin',np.float32).reshape(-1,10);I=np.fromfile(ROOT+'/out/blender/i.bin',np.uint32).reshape(-1,3).astype(np.int64)
 P=np.stack([V[:,0],-V[:,2],V[:,1]],1);N=np.stack([V[:,3],-V[:,5],V[:,4]],1);UV=V[:,6:8]

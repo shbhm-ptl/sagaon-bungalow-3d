@@ -2,14 +2,14 @@
 # One script for the whole project. Works on a Mac with Blender installed, and on a Linux machine without a screen.
 #   ./run.sh setup      get what is missing
 #   ./run.sh model      plan -> 3D shapes            (needs Node)
-#   ./run.sh blend      3D shapes -> bungalow_plan_9.blend
+#   ./run.sh blend      3D shapes -> bungalow_plan_10.blend
 #   ./run.sh open       open the model in Blender    (Mac)
 #   ./run.sh pictures   render pictures into renders/   e.g.  ./run.sh pictures --cam 10,21 --samples 512
 #   ./run.sh video mac  render the 2-minute walkthrough. Up to three Macs can share it: ./run.sh video mac, video work, video mini
 #   ./run.sh join       put the frames together into one video. Name the other Macs or folders to copy frames from first: ./run.sh join mini ~/Downloads/video
 #   ./run.sh measure    measure the finished model and compare it with the plan
-#   ./run.sh web        make the browser version, out/Sagaon_Bungalow_Plan_9.html
-#   ./run.sh drawings   make the drawing set for the engineer, plans/Plan_9.pdf
+#   ./run.sh web        make the browser version, out/Sagaon_Bungalow_Plan_10.html
+#   ./run.sh drawings   make the drawing set for the engineer, plans/Plan_10.pdf
 #   ./run.sh options    draw Plans 10, 11 and 12, plans/Plans_10_11_12.pdf
 #   ./run.sh all        model + blend + web
 set -e
@@ -48,7 +48,9 @@ case "$1" in
     blender_run blender/join.py | grep -E '>>>|rror' ; [ "$(uname)" != Darwin ] || open -R renders/Sagaon_Bungalow_Plan_A_walkthrough.mp4 2>/dev/null || true ;;
   measure) blender_run blender/measure.py ;;
   web) python3 web/bake.py 01 && python3 web/patch.py light && node web/export.mjs && python3 web/pack.py ;;
-  drawings) FOR=drawing node model/scene.mjs && python3 tools/drawings/views.py && python3 tools/drawings/sheets.py ;;
+  drawings)
+    FOR=drawing node model/scene.mjs && python3 tools/drawings/views.py
+    if [ "$PLAN" = plan_9 ]; then python3 tools/drawings/sheets.py; else python3 tools/drawings/set10.py; fi ;;
   options) python3 tools/drawings/options.py pictures ;;
   all) model/build.sh && blender_run blender/build_blend.py && "$0" web ;;
   *) sed -n 2,14p "$0" ;;

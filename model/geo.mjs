@@ -77,7 +77,7 @@ export const smax=(a,b,k)=>-smin(-a,-b,k);
 export const ell=(x,y,z,a,b,c)=>{const k0=Math.hypot(x/a,y/b,z/c),k1=Math.hypot(x/(a*a),y/(b*b),z/(c*c));return k1<1e-9?-Math.min(a,b,c):k0*(k0-1)/k1};
 export const cap=(x,y,z,a,b,r)=>{const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],q=[x-a[0],y-a[1],z-a[2]],t=Math.max(0,Math.min(1,(q[0]*d[0]+q[1]*d[1]+q[2]*d[2])/(d[0]*d[0]+d[1]*d[1]+d[2]*d[2])));return Math.hypot(q[0]-d[0]*t,q[1]-d[1]*t,q[2]-d[2]*t)-r};
 // ---- flat, light-mapped surface. rects in (u,v) inches; one chart for the whole plane
-export function plane(o,U,V,w,h,rects,nrm,mat,res,opt={}){const c={o:wp(...o),U,V,w,h,rects,n:nrm,res,g:cur.g};c.id=charts.length;charts.push(c);const p=[],n=[],uv=[],lm=[],ix=[];
+export function plane(o,U,V,w,h,rects,nrm,mat,res,opt={}){const c={o:wp(...o),U,V,w,h,rects,n:nrm,res,g:cur.g,level:cur.w};c.id=charts.length;charts.push(c);const p=[],n=[],uv=[],lm=[],ix=[];
   const cr=[U[1]*V[2]-U[2]*V[1],U[2]*V[0]-U[0]*V[2],U[0]*V[1]-U[1]*V[0]],f=cr[0]*nrm[0]+cr[1]*nrm[1]+cr[2]*nrm[2]>0;
   for(const pg of opt.polys??[]){const k=p.length/3;for(const[s,t]of pg){const q=[0,1,2].map(i=>c.o[i]+U[i]*s+V[i]*t);p.push(...q);n.push(...nrm);uv.push(...boxuv(...q,...nrm));lm.push(s,t)}for(let i=1;i<pg.length-1;i++)f?ix.push(k,k+i,k+i+1):ix.push(k,k+i+1,k+i)}
   if(!opt.polys)for(const[a,b,d,e]of rects){const k=p.length/3;for(const[s,t]of[[a,b],[d,b],[d,e],[a,e]]){const q=[0,1,2].map(i=>c.o[i]+U[i]*s+V[i]*t);p.push(...q);n.push(...nrm);const g=opt.uv?opt.uv(q):boxuv(...q,...nrm);uv.push(...g);lm.push(s,t)}f?ix.push(k,k+1,k+2,k,k+2,k+3):ix.push(k,k+2,k+1,k,k+3,k+2)}

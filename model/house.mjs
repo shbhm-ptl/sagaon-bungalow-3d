@@ -1,8 +1,9 @@
 import fs from 'fs';
 import {at,emit,box,loft,cyl,ball,tube,bar,plane,quad,quadTo,grid,light,item,cur,mirrors,wp,rnd,seed,noise} from './geo.mjs';
-export const PLAN=JSON.parse(fs.readFileSync(new URL('../plans/'+(process.env.PLAN??'plan_9')+'.json',import.meta.url)));
+import {stairsLU} from './stairs.mjs';
+export const PLAN=JSON.parse(fs.readFileSync(new URL('../plans/'+(process.env.PLAN??'plan_10')+'.json',import.meta.url)));
 export const WALLS=PLAN.walls,ROOMS=PLAN.rooms,FZ=PLAN.floors,GR={gf:'gf',ff:'ff',tf:'roof'};
-export const CHS=PLAN.ceilings??{gf:120,ff:120,tf:100},CH=CHS.gf,FF=FZ.ff,TF=FZ.tf,DOOR=84,SILL=36,HEAD=96,VENT=66,GROUND=-30,APX=700,APZ=-(118-GROUND);
+export const CHS=PLAN.ceilings??{gf:120,ff:120,tf:100},CH=CHS.gf,FF=FZ.ff,TF=FZ.tf,{door:DOOR,sill:SILL,head:HEAD,vent:VENT}=PLAN.heights??{door:84,sill:36,head:96,vent:66},GROUND=-30,APX=700,APZ=-(CH-GROUND);
 // height of an opening: windows, 30 inch vents, sliding doors, and doors
 const isVent=(w,o)=>w[0].startsWith('Duct')||(o[0]==='w'&&o[2]-o[1]===30&&o.length<4);
 export const oz=(w,o)=>o.length>3?[o[3],o[4]]:isVent(w,o)?[VENT,HEAD]:o[0]==='w'?[SILL,HEAD]:o[0]==='sl'?[0,HEAD]:[0,DOOR];
@@ -29,17 +30,17 @@ for(const[id,r]of Object.entries(ROOMS)){const z=FZ[r.f],h=r.h??CH;cur.g=GR[r.f]
   plane([x0,y0,z],[1,0,0],[0,1,0],x1-x0,y1-y0,toR(fl),[0,0,1],r.bath?'stone':r.f==='tf'?'stone':'chevron',.45);
   cur.g=r.f==='gf'?'ff':'roof';plane([x0,y0,z+h],[1,0,0],[0,1,0],x1-x0,y1-y0,toR(polyRects(r.poly,r.sky?[r.sky]:[])),[0,0,-1],'ceiling',1.3);cur.g=GR[r.f];
   const wm=r.bath?'wallstone':(r.wall??'paint'),tm='trim';
-  E.forEach((e,i)=>{ if(r.open?.includes(i))return; const ops=edgeOps(r.f,e);
+  E.forEach((e,i)=>{ if(r.open?.includes(i))return; const ops=edgeOps(r.f,e),bare=r.bare?.includes(i);   // bare = the stairs run along this wall: no skirting, rail or panels
     plane([e.a[0],e.a[1],z],[e.d[0],e.d[1],0],[0,0,1],e.l,h,wallRects(e.l,h,ops),[e.n[0],e.n[1],0],wm,.62);
     const pr=E[(i+E.length-1)%E.length],nx=E[(i+1)%E.length],turn=(p,q)=>p.d[0]*q.d[1]-p.d[1]*q.d[0]>0?1:-1,k0=r.open?.includes((i+E.length-1)%E.length)?0:turn(pr,e),k1=r.open?.includes((i+1)%E.length)?0:turn(e,nx);
     const block=[];
     const go=(prof,zz,bl)=>{for(const[s,t]of spans(0,e.l,bl))run(e,s,t,z+zz,prof,tm,s<.01?k0:0,t>e.l-.01?k1:0)};
     const doors=ops.filter(o=>o.z0===0).map(o=>[o.u-3.5,o.v+3.5]),wins=ops.filter(o=>o.z0>0).map(o=>[o.u-4,o.v+4]);
-    if(!r.bath&&r.f!=='tf')go(BASE,0,[...doors,...block]);
-    go(CROWN,h-7.4,[]);
-    if(!r.bath&&!r.plain&&!(id==='kitchen'&&(e.a[0]===471||(e.a[1]===444&&0)))){const kb=id==='kitchen'&&e.a[1]===444?[[0,132]]:[];go(RAIL,31,[...doors,...block,...kb]);
+    if(!r.bath&&r.f!=='tf'&&!bare)go(BASE,0,[...doors,...block]);
+    {const s=r.sky,H=[];if(s&&r.f!=='tf'&&e.d[1]===0&&(e.a[1]===s[1]||e.a[1]===s[3])){const u=[(s[0]-e.a[0])*e.d[0],(s[2]-e.a[0])*e.d[0]].sort((a,b)=>a-b);H.push(u)}go(CROWN,h-7.4,H)}   // no cornice where the ceiling is open for the stairs
+    if(!r.bath&&!r.plain&&!bare&&!(id==='kitchen'&&(e.a[0]===471||(e.a[1]===444&&0)))){const kb=id==='kitchen'&&e.a[1]===444?[[0,132]]:[];go(RAIL,31,[...doors,...block,...kb]);
       const panels=(sp,za,zb,w)=>{for(const[s,t]of sp){const L=t-s;if(L<15)continue;const n=Math.max(1,Math.round(L/w)),g=5,pw=(L-g*(n+1))/n;for(let k=0;k<n;k++)frame(e,s+g+k*(pw+g),z+za,s+g+k*(pw+g)+pw,z+zb,PANEL,tm)}};
-      panels(spans(0,e.l,[...doors,...block,...kb]),10,27,34);panels(spans(0,e.l,[...doors,...wins,...block,...kb]),38,107,34)}
+      panels(spans(0,e.l,[...doors,...block,...kb]),10,27,34);panels(spans(0,e.l,[...doors,...wins,...block,...kb]),38,h-11,34)}
     for(const o of ops){ if(o.z0===0){frame(e,o.u-3.5,z-9,o.v+3.5,z+o.z1+3.5,CASE,tm)}else if(!r.bath){frame(e,o.u-3.5,z+o.z0-3.5,o.v+3.5,z+o.z1+3.5,CASE,tm)}
       else frame(e,o.u-1.5,z+o.z0-1.5,o.v+1.5,z+o.z1+1.5,[[0,0],[0,.5],[1.5,.5],[1.5,-.2]],tm)}
   });
@@ -64,12 +65,12 @@ export function leaf(w,h,mat='white',glazed=false){const T=.8;if(glazed){box(0,-
     cyl(w-3,s*(T+.2),34.5,37.5,.9,'brass',{n:12});tube([[w-3,s*(T+.3),36],[w-3,s*(T+2),36],[w-5,s*(T+2.3),36],[w-8,s*(T+2.3),36]],.32,'brass',{n:8,seg:12})}}
 export const LEAVES=Object.entries(PLAN.doors).flatMap(([f,l])=>l.map(d=>[f,...d]));
 for(const[f,x,y,r,w]of LEAVES){cur.g=GR[f];at(x,y,FZ[f],r,()=>leaf(w,DOOR-1.2,'white',false))}
-cur.g='gf';at(338,448.5,0,180,()=>leaf(37,DOOR-1.2,'white',true));cur.g='roof';at(278.5,227,TF,90,()=>leaf(37,DOOR-1.2,'white',true));   // back door and roof door, glazed
+cur.g='gf';at(338,448.5,0,180,()=>leaf(37,DOOR-1.2,'white',true));cur.g='roof';if(PLAN.stairs.shape){at(274,295.5,TF,180,()=>leaf(37,82.8,'white',true));at(331,295.5,TF,180,()=>leaf(37,82.8,'white'))}else at(278.5,227,TF,90,()=>leaf(37,DOOR-1.2,'white',true));   // back door and roof doors
 cur.g='doorL';leaf(29.15,DOOR-1.2,'doorwood');cur.g='doorR';leaf(29.15,DOOR-1.2,'doorwood');
 export const PIVOTS={doorL:{p:[210.8,4.5,0],closed:0,open:90},doorR:{p:[269.2,4.5,0],closed:180,open:90}};
 cur.g='gf';box(210,2,0,210.7,8,DOOR,'black');box(269.3,2,0,270,8,DOOR,'black');box(210.7,2,DOOR-.9,269.3,8,DOOR,'black');
 // ---- one U-shaped staircase, the same on every floor: 9 risers, landing, 9 risers (7 inch risers, 10 inch treads)
-{const[X0,X1]=PLAN.stairs.x,[Y0,Y1]=PLAN.stairs.y,XL=PLAN.stairs.landing[1],R=PLAN.stairs.riser,Ya=243,Yb=249,YM=246;
+if(PLAN.stairs.shape)stairsLU(PLAN,{FF,TF,CHS});else{const[X0,X1]=PLAN.stairs.x,[Y0,Y1]=PLAN.stairs.y,XL=PLAN.stairs.landing[1],R=PLAN.stairs.riser,Ya=243,Yb=249,YM=246;
  const nose=(z0,x)=>z0+R+(X1-x)*.7,nose2=(z0,x)=>z0+63+R+(x-XL)*.7;   // line through the step edges of each flight
  const wallBox=(g,z0,z1)=>{cur.g=g;cur.room='';const h=z1-z0,win=g==='roof'?[[249-Y0,279-Y0,TF+30-z0,TF+84-z0]]:[];   // the three walls round the stairs
    plane([X0,Y0,z0],[1,0,0],[0,0,1],X1-X0,h,[[0,0,X1-X0,h]],[0,1,0],'paint',.8);plane([X1,Y1,z0],[-1,0,0],[0,0,1],X1-X0,h,[[0,0,X1-X0,h]],[0,-1,0],'paint',.8);
@@ -101,6 +102,6 @@ for(const f of['gf','ff']){cur.g=f;cur.room='';const z=FZ[f]+CHS[f]-.06;for(cons
 // ---- outside: walls, balconies, roof, steps and garden
 {const out=(g,o,U,l,n,z0,z1,ops,mt)=>{cur.g=g;plane([...o,z0],U,[0,0,1],l,z1-z0,wallRects(l,z1-z0,ops),n,mt,2.2)};
  for(const f of['gf','ff']){const z=f==='ff'?FF:0,zb=f==='ff'?CH:0,zt=z+CHS[f],S=[['Front',[0,0],[1,0,0],480,[0,-1,0]],['Rear',[0,453],[1,0,0],480,[0,1,0]],['North',[0,0],[0,1,0],453,[-1,0,0]],['South',[480,0],[0,1,0],453,[1,0,0]]];
-  for(const[nm,o,U,l,n]of S){const ops=WALLS[f].filter(w=>w[0].startsWith(nm)&&!w[0].includes('/')&&(nm!=='Rear'||w[0]==='Rear')&&(nm!=='Front'||w[0]==='Front')).flatMap(w=>w[6].map(k=>{const[a,b]=oz(w,k);return{k:k[0],u:k[1],v:k[2],z0:a+z-zb,z1:b+z-zb}})).concat(nm==='South'&&PLAN.screen?[{k:'screen',u:179.5,v:273.5,z0:f==='ff'?0:6,z1:f==='ff'?225-zb:CH}]:[]).sort((a,b)=>a.u-b.u);out(f,o,U,l,n,zb,zt,ops,f==='gf'?'ashlar':'groove');
+  for(const[nm,o,U,l,n]of S){const ops=WALLS[f].filter(w=>w[0].startsWith(nm)&&!w[0].includes('/')&&(nm!=='Rear'||w[0]==='Rear')&&(nm!=='Front'||w[0]==='Front')).flatMap(w=>w[6].map(k=>{const[a,b]=oz(w,k);return{k:k[0],u:k[1],v:k[2],z0:a+z-zb,z1:b+z-zb}})).concat(nm==='South'&&PLAN.screen?[{k:'screen',u:179.5,v:273.5,z0:f==='ff'?0:6,z1:f==='ff'?TF-27-zb:CH}]:[]).sort((a,b)=>a.u-b.u);out(f,o,U,l,n,zb,zt,ops,f==='gf'?'ashlar':'groove');
    }}
 }
