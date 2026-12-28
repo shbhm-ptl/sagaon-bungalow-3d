@@ -10,6 +10,7 @@
 #   ./run.sh measure    measure the finished model and compare it with the plan
 #   ./run.sh web        make the browser version, out/Sagaon_Bungalow_Plan_9.html
 #   ./run.sh drawings   make the drawing set for the engineer, plans/Plan_9.pdf
+#   ./run.sh options    draw Plans 10, 11 and 12, plans/Plans_10_11_12.pdf
 #   ./run.sh all        model + blend + web
 set -e
 cd "$(dirname "$0")"
@@ -48,6 +49,7 @@ case "$1" in
   measure) blender_run blender/measure.py ;;
   web) python3 web/bake.py 01 && python3 web/patch.py light && node web/export.mjs && python3 web/pack.py ;;
   drawings) FOR=drawing node model/scene.mjs && python3 tools/drawings/views.py && python3 tools/drawings/sheets.py ;;
+  options) python3 tools/drawings/options.py pictures ;;
   all) model/build.sh && blender_run blender/build_blend.py && "$0" web ;;
-  *) sed -n 2,13p "$0" ;;
+  *) sed -n 2,14p "$0" ;;
 esac

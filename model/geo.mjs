@@ -12,7 +12,7 @@ export function at(x,y,z,rz,fn,rx=0,ry=0,s=1){ S.push(M.clone());
 export const wp=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).applyMatrix4(M);return[v.x,v.y,v.z]};
 export function emit(mat,p,n,uv,idx){ const N=new THREE.Matrix3().getNormalMatrix(M),a=new THREE.Vector3(),P=new Array(p.length),Q=new Array(p.length);
   for(let i=0;i<p.length;i+=3){a.set(p[i],p[i+1],p[i+2]).applyMatrix4(M);P[i]=a.x;P[i+1]=a.y;P[i+2]=a.z;a.set(n[i],n[i+1],n[i+2]).applyMatrix3(N).normalize();Q[i]=a.x;Q[i+1]=a.y;Q[i+2]=a.z;}
-  parts.push({mat,g:cur.g,room:cur.room,p:P,n:Q,uv,i:idx,...(cur.tree?{tree:1}:{})}); }
+  parts.push({mat,g:cur.g,w:cur.w,room:cur.room,p:P,n:Q,uv,i:idx,...(cur.tree?{tree:1}:{})}); }
 let sd=12345; export const rnd=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648}; export const seed=s=>{sd=s};
 const boxuv=(x,y,z,nx,ny,nz,rot)=>{const ax=Math.abs(nx),ay=Math.abs(ny),az=Math.abs(nz);let u,v;if(az>=ax&&az>=ay){u=x;v=y}else if(ax>=ay){u=y;v=z}else{u=x;v=z}return rot?[v,u]:[u,v]};
 // smooth value noise
@@ -81,18 +81,18 @@ export function plane(o,U,V,w,h,rects,nrm,mat,res,opt={}){const c={o:wp(...o),U,
   const cr=[U[1]*V[2]-U[2]*V[1],U[2]*V[0]-U[0]*V[2],U[0]*V[1]-U[1]*V[0]],f=cr[0]*nrm[0]+cr[1]*nrm[1]+cr[2]*nrm[2]>0;
   for(const pg of opt.polys??[]){const k=p.length/3;for(const[s,t]of pg){const q=[0,1,2].map(i=>c.o[i]+U[i]*s+V[i]*t);p.push(...q);n.push(...nrm);uv.push(...boxuv(...q,...nrm));lm.push(s,t)}for(let i=1;i<pg.length-1;i++)f?ix.push(k,k+i,k+i+1):ix.push(k,k+i+1,k+i)}
   if(!opt.polys)for(const[a,b,d,e]of rects){const k=p.length/3;for(const[s,t]of[[a,b],[d,b],[d,e],[a,e]]){const q=[0,1,2].map(i=>c.o[i]+U[i]*s+V[i]*t);p.push(...q);n.push(...nrm);const g=opt.uv?opt.uv(q):boxuv(...q,...nrm);uv.push(...g);lm.push(s,t)}f?ix.push(k,k+1,k+2,k,k+2,k+3):ix.push(k,k+2,k+1,k,k+3,k+2)}
-  parts.push({mat,g:cur.g,room:cur.room,p,n,uv,i:ix,chart:c.id,lm})}
+  parts.push({mat,g:cur.g,w:cur.w,room:cur.room,p,n,uv,i:ix,chart:c.id,lm})}
 // ---- small quad patch, vertex lit
 export function quad(a,b,c,d,mat,t=5,o={}){const l1=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),l2=Math.hypot(d[0]-a[0],d[1]-a[1],d[2]-a[2]);t*=TS;grid(Math.max(1,Math.ceil(l1/t)),Math.max(1,Math.ceil(l2/t)),(u,v)=>{const q=[0,1,2].map(i=>(a[i]*(1-u)+b[i]*u)*(1-v)+(d[i]*(1-u)+c[i]*u)*v);return[...q,u*l1,v*l2]},mat,o)}
 // quad that always faces the reference point
 export function quadTo(a,b,c,d,mat,t,ref){const u=[0,1,2].map(i=>b[i]-a[i]),v=[0,1,2].map(i=>d[i]-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],m=[0,1,2].map(i=>ref[i]-(a[i]+c[i])/2);quad(a,b,c,d,mat,t,{flip:n[0]*m[0]+n[1]*m[1]+n[2]*m[2]<0})}
-export function light(x,y,z,r,rgb,on=1){const w=wp(x,y,z);lights.push({p:w,r,s:rgb[1]>.8?1:0,c:rgb.map(v=>v*on),g:cur.g})}
+export function light(x,y,z,r,rgb,on=1){const w=wp(x,y,z);lights.push({w:cur.w,p:w,r,s:rgb[1]>.8?1:0,c:rgb.map(v=>v*on),g:cur.g})}
 export function item(type,w,d,o={}){const c=wp(0,0,0),f=wp(0,1,0);items.push({type,x:c[0],y:c[1],rot:Math.atan2(-(f[0]-c[0]),f[1]-c[1])*180/Math.PI,w,d,floor:cur.g.startsWith('ff')?'ff':'gf',room:cur.room,...o})}
 
 // ---- ready-made models (assets/manifest.json). The browser version uses the light copy, Blender puts the full model in the same place.
 export const placements=[],assetMats={};const _a={},A=u=>new URL('../assets/'+u,import.meta.url);
 export const assetSize=k=>(_a[k]??=JSON.parse(fs.readFileSync(A(`web/${k}.json`)))).size;
-export function asset(k,x=0,y=0,z=0,rot=0,s=1){const d=(assetSize(k),_a[k]);at(x,y,z,rot,()=>{const id=placements.length;placements.push({k,m:M.toArray(),g:cur.g,room:cur.room});
+export function asset(k,x=0,y=0,z=0,rot=0,s=1){const d=(assetSize(k),_a[k]);at(x,y,z,rot,()=>{const id=placements.length;placements.push({k,w:cur.w,m:M.toArray(),g:cur.g,room:cur.room});
   for(const p of d.parts){const nm='a_'+p.name;assetMats[nm]??={c:'#ffffff',rough:p.rough,metal:p.metal===p.rough||p.metal<.9?0:1,...(p.tex?{tex:nm,tile:[1,1]}:{}),...(p.alpha?{alpha:1,ds:1}:{})};emit(nm,p.p,p.n,p.uv,p.i);parts[parts.length-1].asset=id}},0,0,s)}
 // ---- pillows, duvet and throw from the cloth simulation (assets/soft)
 export function cloth(k,mat){const d=_a['s_'+k]??=JSON.parse(fs.readFileSync(A(`soft/${k}.json`)));const id=placements.length;placements.push({k,cloth:mat,m:M.toArray(),g:cur.g,room:cur.room});emit(mat,d.p,d.n,d.uv,d.i);parts[parts.length-1].asset=id}

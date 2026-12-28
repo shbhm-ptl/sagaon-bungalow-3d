@@ -50,3 +50,15 @@
 - The pooja has no window. A small vent high up in the back wall would let the lamp and incense smoke out.
 - The upper hall is only 3'-3" (0.99 m) wide in front of the pooja and storage 2. The rule for corridors is 1.0 m. Making the pooja and walk-in closet 3 between 6 and 9 inches shorter gives 3'-9" or 4'-0".
 - Position and size of the rain tank. It needs the plot survey.
+
+## Plans 10, 11 and 12 (28 December 2026)
+
+Asked for: the ground floor exactly as in the engineer's PDF, an upper floor designed on top of it, 11'-6" ceilings, a roof between the big one in the reference photo and the small flat one from the start, and balconies inspired by a second photo (terracotta screens, wood, glass), not copied.
+
+- Ground floor walls, doors, windows and stairs are traced from the engineer's PDF. Porch, terrace and furniture are added.
+- 11'-6" is taken as clear height, so floor to floor is 12'-2". The engineer's 25 steps then become 5.84" high.
+- The upper floor covers the foot of the engineer's stairs. That corner, 4'-5½" x 8'-0", becomes bathroom 5 or storage 2. The stairs to the roof turn back over the first flight: 22 steps of 6¾".
+- Plan 10: three suites with three walk-in closets. Plan 11: family lounge in front, all bedrooms above ground floor rooms. Plan 12: one main suite with a long dressing room.
+- In Plans 10 and 12 a 22'-9" beam has to carry a wall across the living room.
+- The engineer's label for bathroom 1 says 8'-3", his drawing measures 7'-9".
+- Open: which plan, which balcony style, and whether 11'-6" is clear height or floor to floor.

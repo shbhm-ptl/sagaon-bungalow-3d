@@ -5,7 +5,7 @@ import bpy,json,os,sys,math,time
 import numpy as np
 from mathutils import Matrix,Vector
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(HERE);sys.path[:0]=[HERE,ROOT+'/tools'];import assets,polyhaven,looks
-IN=.0254;OUT=ROOT+'/bungalow_'+os.environ.get('PLAN','plan_9')+'.blend';t0=time.time();log=lambda *a:print(f'[{time.time()-t0:5.0f}s]',*a,flush=True)
+IN=.0254;OUT=os.environ.get('BLEND') or ROOT+'/bungalow_'+os.environ.get('PLAN','plan_9')+'.blend';t0=time.time();log=lambda *a:print(f'[{time.time()-t0:5.0f}s]',*a,flush=True)
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;S.name='Plan A'
 J=json.load(open(ROOT+'/out/blender/scene.json'));V=np.fromfile(ROOT+'/out/blender/v.bin',np.float32).reshape(-1,10);I=np.fromfile(ROOT+'/out/blender/i.bin',np.uint32).reshape(-1,3).astype(np.int64)
 P=np.stack([V[:,0],-V[:,2],V[:,1]],1);N=np.stack([V[:,3],-V[:,5],V[:,4]],1);UV=V[:,6:8]
@@ -62,7 +62,7 @@ log('ready-made pieces',len(J['placements']),'kinds',len(DATA))
 with bpy.data.libraries.load(ROOT+'/assets/trees.blend') as (a,b):b.meshes=[m for m in a.meshes if m in('tree_big','tree_small')]
 TR={m.name:m for m in b.meshes};looks.fix_trees(TR.values());looks.shrink();rng=np.random.default_rng(12)
 for k,t in enumerate(J['trees']):
-    m=TR['tree_big' if k%3 else 'tree_small'];z=max(v[2] for v in m.vertices[0:1] and [m.vertices[i].co for i in range(0,len(m.vertices),50)]);s=t['h']*IN/z*float(rng.uniform(.95,1.12));o=bpy.data.objects.new('Tree',m);o.location=(t['x']*IN,t['y']*IN,-30*IN);o.rotation_euler[2]=float(rng.uniform(0,6.28));o.scale=(s,s,s);coll('Garden and street','Trees').objects.link(o)
+    m=TR['tree_big' if k%3 else 'tree_small'];z=max(v[2] for v in m.vertices[0:1] and [m.vertices[i].co for i in range(0,len(m.vertices),50)]);s=t['h']*IN/z*float(rng.uniform(.95,1.12));o=bpy.data.objects.new('Tree',m);o.location=(t['x']*IN,t['y']*IN,t.get('z',-30)*IN);o.rotation_euler[2]=float(rng.uniform(0,6.28));o.scale=(s,s,s);coll('Garden and street','Trees').objects.link(o)
 looks.grass(S,coll('Garden and street','Ground'),J);looks.hedges(coll('Garden and street'),coll)
 log('garden')
 # ---- lamps

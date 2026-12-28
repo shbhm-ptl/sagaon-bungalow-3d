@@ -62,6 +62,13 @@ If frames are missing it says how many, and `./run.sh video` makes just those. T
 
 `./run.sh drawings` makes it again after a change. The elevations and sections are drawn from the 3D model, the plans and lists from `plans/plan_9.json`, so they always match. The version number and the list of versions are in `plans/plan_9.json` too: raise them with every change. The cover picture is `tools/drawings/cover.jpg`, rendered in Blender.
 
+## Plans 10, 11 and 12 (being decided)
+
+`plans/Plans_10_11_12.pdf` shows three upper floors on the engineer's own ground floor, with 11'-6" ceilings, Roof 5 and three balcony styles. They are drawings and pictures only. The 3D page and the main plan data stay on Plan 9 until one is picked.
+
+- `./run.sh options` draws the sheets again (`tools/drawings/options.py`, plan pictures in `out/drawings/options/`).
+- The outside pictures in `tools/drawings/pictures/` are rendered in Blender. To build that model: `FOR=blender CEIL=138 ROOF=5 BALCONY=1 node model/scene.mjs`, then `BLEND=/tmp/look.blend python3 blender/build_blend.py`. `CEIL` is the ceiling height in inches, `BALCONY` is 1, 2 or 3.
+
 ## Change it and build it again
 
 The same commands work on a Mac and on a Linux machine without a screen, so the work can move between the two. GitHub holds the main copy.
@@ -99,7 +106,7 @@ Nothing is ever called "new". Plans, roofs and rooms have a number that stays th
 
 - This is for choosing a layout. An engineer still has to check the structure: the floor over the living room, the stair openings, the balconies and the roof.
 - Plan 9 is what gets built by default. For Plan A, put `PLAN=plan_a` in front of the command, for example `PLAN=plan_a ./run.sh model`. The Blender file, the pictures and the video in this folder are still Plan A. They will be made again when the plan is settled.
-- Roof ideas: put `ROOF=1` to `ROOF=4` in front of the command to try a sloped roof (1 full slope, 2 slope round the edge, 3 front slope with a pediment, 4 slope above an open terrace). Without it you get Roof 3, the one that was picked.
+- Roof ideas: put `ROOF=1` to `ROOF=4` in front of the command to try a sloped roof (1 full slope, 2 slope round the edge, 3 front slope with a pediment, 4 slope above an open terrace) or Roof 5 (`ROOF=5`, middle-size edge over each balcony and a small tiled room on top). Without it you get Roof 3, the one that was picked.
 - The look of the outside is a first idea based on the reference photo.
 
 ## Credits

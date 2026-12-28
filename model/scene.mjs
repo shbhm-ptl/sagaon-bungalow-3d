@@ -69,6 +69,9 @@ for(const i of fl){const r=rect(i);for(const w of WALLS[i.floor]){const b=w[1]==
  for(const[f,x,y,a,w]of LEAVES)if(f===i.floor){const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180),q=[x+Math.min(0,c*w)-1,y+Math.min(0,s*w)-1,x+Math.max(0,c*w)+1,y+Math.max(0,s*w)+1];if(ov(r,q))bad.push(['door leaf',i.room,i.type,r.map(Math.round),q.map(Math.round)])}}
 console.log('items',items.length,'problems',bad.length);for(const b of bad)console.log(JSON.stringify(b));
 // ---------- export
+// higher rooms for picture proofs: CEIL=138 gives 11'-6" on both floors. Only plain stretches of wall, column and door get longer, so mouldings keep their shape. Parts marked w:'none' are already drawn at the right height.
+if(process.env.CEIL){const d=+process.env.CEIL-118,e=2*d+2,K=[[40,0],[66,d],[166,d],[192,2*d],[222,2*d],[235,e]],W=z=>{if(z<=40)return z;if(z>=235)return z+e;let i=0;while(z>K[i+1][0])i++;const[a,p]=K[i],[b,q]=K[i+1];return z+p+(q-p)*(z-a)/(b-a)},ok=o=>o.w!=='none'&&o.g!=='site';
+  for(const p of parts)if(ok(p))for(let i=2;i<p.p.length;i+=3)p.p[i]=W(p.p[i]);for(const l of lights)if(ok(l))l.p[2]=W(l.p[2]);for(const a of placements)if(ok(a))a.m[14]=W(a.m[14])}
 Object.assign(MATS,assetMats);const TX=[...TEX,...new Set(Object.values(assetMats).map(m=>m.tex).filter(Boolean))];const OUT=process.env.FOR==='blender'?'out/blender/':process.env.FOR==='drawing'?'out/drawings/model/':'out/';fs.mkdirSync(OUT,{recursive:true});
 const S=.0254,names=Object.keys(MATS),groups=['gf','ff','roof','hang','site','doorL','doorR'];
 // shelf-pack the light map
