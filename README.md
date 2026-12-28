@@ -5,7 +5,7 @@ The house as a full 3D model: ground floor, upper floor with 3 bedrooms, and one
 | File | What it is |
 |---|---|
 | `bungalow_plan_a.blend` | The finished model of Plan A. Open it in Blender 5.3 or newer. Everything is inside the file. |
-| `plans/plan_9.json`, `plans/Plan_9.pdf` | Plan 9, as numbers and as drawings: floors, ground floor with sizes, heights and size check. `plans/NOTES.md` lists what was decided. |
+| `plans/plan_9.json`, `plans/Plan_9.pdf` | Plan 9, as numbers and as drawings: ground floor, upper floor, roof, heights. `plans/NOTES.md` lists what was decided. |
 | `browser/Sagaon_Bungalow_Plan_9.html` | Plan 9 in 3D for any web browser. |
 | `browser/Sagaon_Bungalow_Plan_A.html` | Plan A in 3D for any web browser, on a phone or computer. One file, nothing to install. |
 | `plans/plan_a.json` | The plan itself: walls, doors, windows, rooms and stairs, in inches. |
@@ -78,7 +78,7 @@ Nothing is ever called "new". Plans, roofs and rooms have a number that stays th
 
 - This is for choosing a layout. An engineer still has to check the structure: the floor over the living room, the stair openings, the balconies and the roof.
 - Plan 9 is what gets built by default. For Plan A, put `PLAN=plan_a` in front of the command, for example `PLAN=plan_a ./run.sh model`. The Blender file, the pictures and the video in this folder are still Plan A. They will be made again when the plan is settled.
-- `python3 tools/plans/sheet.py` draws the floor plan sheet again.
+- `python3 tools/plans/sheet.py` draws the plan sheets again.
 - Roof ideas: put `ROOF=1` to `ROOF=4` in front of the command to try a sloped roof (1 full slope, 2 slope round the edge, 3 front slope with a pediment, 4 slope above an open terrace). Without it you get Roof 3, the one that was picked.
 - The look of the outside is a first idea based on the reference photo.
 

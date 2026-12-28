@@ -29,7 +29,7 @@
 
 **Sizes**
 
-- All sizes are on sheets 2 and 3 of `Plan_9.pdf`. `blender/measure.py` measures the finished 3D model from wall to wall and floor to ceiling and compares it with the plan. All 20 rooms match.
+- All sizes are in `Plan_9.pdf`: sheet 1 ground floor, 2 upper floor, 3 roof, 4 heights and size check. `blender/measure.py` measures the finished 3D model from wall to wall and floor to ceiling and compares it with the plan. All 20 rooms match.
 - Room sizes are between bare brick walls. Plaster takes about half an inch off each side.
 - Ceilings are 9'-10" on the ground floor and 9'-8" upstairs. That leaves 8 and 10 inches for plaster, a 5 inch slab, waterproofing and floor.
 - Railings: stairs and balconies 3'-5", roof 3'-8" with 3'-11" posts. Garden wall 4'-11".
