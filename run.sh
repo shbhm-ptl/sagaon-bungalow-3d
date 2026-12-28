@@ -7,6 +7,7 @@
 #   ./run.sh pictures   render pictures into renders/   e.g.  ./run.sh pictures --cam 10,21 --samples 512
 #   ./run.sh video mac  render the 2-minute walkthrough. Up to three Macs can share it: ./run.sh video mac, video work, video mini
 #   ./run.sh join       put the frames together into one video. Name the other Macs or folders to copy frames from first: ./run.sh join mini ~/Downloads/video
+#   ./run.sh measure    measure the finished model and compare it with the plan
 #   ./run.sh web        make the browser version, out/Sagaon_Bungalow_New_Plan.html
 #   ./run.sh all        model + blend + web
 set -e
@@ -41,7 +42,8 @@ case "$1" in
       else rsync -a --include='f*.jpg' --exclude='*' "$from:code/sagaon-bungalow-3d/renders/video/" renders/video/; fi
     done
     blender_run blender/join.py | grep -E '>>>|rror' ; [ "$(uname)" != Darwin ] || open -R renders/Sagaon_Bungalow_Plan_A_walkthrough.mp4 2>/dev/null || true ;;
+  measure) blender_run blender/measure.py ;;
   web) python3 web/bake.py 01 && python3 web/patch.py light && node web/export.mjs && python3 web/pack.py ;;
   all) model/build.sh && blender_run blender/build_blend.py && "$0" web ;;
-  *) sed -n 2,12p "$0" ;;
+  *) sed -n 2,13p "$0" ;;
 esac

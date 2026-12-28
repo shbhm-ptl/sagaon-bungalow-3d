@@ -1,4 +1,4 @@
-# New plan, version 2: what was decided and what the engineer needs to know
+# New plan, version 3: what was decided and what the engineer needs to know
 
 **Rooms**
 
@@ -10,13 +10,14 @@
 **Roof**
 
 - Tiled slope over the front half with a triangle (pediment) over the entrance, on two columns that stand on the porch. Open terrace at the back.
+- The left, back and right roof edges run in one straight line, 4 feet outside the house walls, also where there is no balcony below. The engineer needs to size this 4-foot overhang for its own weight plus the stone railing on its edge.
 - The slope ends at an upright wall, not on the flat terrace, so water can't collect in a joint there.
-- Gutters along all edges of the slope. Terrace floor falls towards the four rain pipes.
+- Gutters along all edges of the slope. Terrace floor falls towards the four rain pipes, which go down along the house walls, so each one passes through the roof slab. Seal around each pipe.
 - Sunroof on the back (east) slope of the stair room roof, away from the monsoon wind and the afternoon sun.
 
 **Water**
 
-- Two 1,000 litre tanks in a tank room behind the front slope, open to the terrace through a double door. Full, they weigh about 2 tonnes together. They stand right above the wall between the living room and bedroom 2, so the weight goes straight down to the ground. They are only about 6 to 9 feet above the upstairs showers, so plan a small pressure pump.
+- Two 1,000 litre tanks in a tank room behind the front slope, open to the terrace through a double door. Full, they weigh about 2 tonnes together. They stand side by side, on both sides of the wall between the living room and bedroom 2, so the engineer can carry them on that wall line. They are only about 6 to 9 feet above the upstairs showers, so plan a small pressure pump.
 - Four rain pipes (blue dots on the plan) lead to an underground tank in the left yard, then to a pit that lets extra water soak into the ground.
 - Waterproofing on the roof, balconies, bathrooms and around the sunroof. Balcony floors lower than the rooms, each with its own drain.
 
@@ -26,8 +27,24 @@
 - Electrical cupboard under the stairs: meter, inverter, batteries and internet box. One pipe for all cables from here up to the roof.
 - All power, internet, TV and camera cables run in pipes inside the walls and slabs. Place the empty pipes before the slabs are poured and the walls are plastered, with a few spare ones.
 
+**Sizes**
+
+- All sizes are on sheets 2 and 3 of `New_Plan.pdf`. `blender/measure.py` measures the finished 3D model from wall to wall and floor to ceiling and compares it with the plan. All 20 rooms match.
+- Room sizes are between bare brick walls. Plaster takes about half an inch off each side.
+- Ceilings are 9'-10" on the ground floor and 9'-8" upstairs. That leaves 8 and 10 inches for plaster, a 5 inch slab, waterproofing and floor.
+- Railings: stairs and balconies 3'-5", roof 3'-8" with 3'-11" posts. Garden wall 4'-11".
+- The stone lattice on the right side is a real open screen, 7'-10" wide. The bathrooms on that side get their air through it. A closed duct would be too narrow (2'-0", the rule is about 3'-0").
+- Checked against the Maharashtra building rules (UDCPR 2020), chapter 9. They have extra rules for the Bhiwandi Surrounding Notified Area (10.13). Ask which office covers this plot, and which distances to the plot edges apply.
+
+**Not in the model, the engineer decides**
+
+- Foundations, columns, beams and steel. Columns can be wider than the 9 inch walls and then show in some room corners.
+- Beams under the upstairs walls that stand over the open living room.
+
 **Still open**
 
 - Is a third walk-in closet wanted, or should that space be something else?
 - Column positions, slab thickness and floor height (drawn at 10'-6" floor to floor).
+- Front right bedroom upstairs: its only opening is the glass balcony door. Ask if that counts as its window, or add one on the side wall.
+- The pooja has no window. A small vent high up in the back wall would let the lamp and incense smoke out.
 - Position and size of the rain tank, away from the foundations.

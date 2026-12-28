@@ -2,10 +2,11 @@ import fs from 'fs';
 import {at,emit,box,loft,cyl,ball,tube,bar,plane,quad,quadTo,grid,light,item,cur,mirrors,wp,rnd,seed,noise} from './geo.mjs';
 export const PLAN=JSON.parse(fs.readFileSync(new URL('../plans/'+(process.env.PLAN??'new_plan')+'.json',import.meta.url)));
 export const WALLS=PLAN.walls,ROOMS=PLAN.rooms,FZ=PLAN.floors,GR={gf:'gf',ff:'ff',tf:'roof'};
-export const CH=120,FF=FZ.ff,TF=FZ.tf,DOOR=84,SILL=36,HEAD=96,VENT=66,GROUND=-30,APX=700,APZ=-(118-GROUND);
+export const CHS=PLAN.ceilings??{gf:120,ff:120,tf:100},CH=CHS.gf,FF=FZ.ff,TF=FZ.tf,DOOR=84,SILL=36,HEAD=96,VENT=66,GROUND=-30,APX=700,APZ=-(118-GROUND);
 // height of an opening: windows, 30 inch vents, sliding doors, and doors
 const isVent=(w,o)=>w[0].startsWith('Duct')||(o[0]==='w'&&o[2]-o[1]===30&&o.length<4);
 export const oz=(w,o)=>o.length>3?[o[3],o[4]]:isVent(w,o)?[VENT,HEAD]:o[0]==='w'?[SILL,HEAD]:o[0]==='sl'?[0,HEAD]:[0,DOOR];
+for(const r of Object.values(ROOMS))r.h??=CHS[r.f];
 const inP=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[d,e]=P[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
 export function polyRects(P,holes=[]){const X=[...new Set([...P.map(p=>p[0]),...holes.flatMap(h=>[h[0],h[2]])])].sort((a,b)=>a-b),Y=[...new Set([...P.map(p=>p[1]),...holes.flatMap(h=>[h[1],h[3]])])].sort((a,b)=>a-b),R=[];
   for(let j=0;j<Y.length-1;j++){let s=null;for(let i=0;i<X.length;i++){const ok=i<X.length-1&&(()=>{const x=(X[i]+X[i+1])/2,y=(Y[j]+Y[j+1])/2;return inP(P,x,y)&&!holes.some(h=>x>h[0]&&x<h[2]&&y>h[1]&&y<h[3])})();if(ok&&s===null)s=X[i];if(!ok&&s!==null){R.push([s,Y[j],X[i],Y[j+1]]);s=null}}}return R}
@@ -76,29 +77,30 @@ cur.g='gf';box(210,2,0,210.7,8,DOOR,'black');box(269.3,2,0,270,8,DOOR,'black');b
  wallBox('gf',0,FF-6);wallBox('ff',FF-6,TF-6);
  {cur.g='roof';const h=6;for(const[o,U,l,n]of[[[X0,Y0],[1,0,0],X1-X0,[0,1,0]],[[X1,Y1],[-1,0,0],X1-X0,[0,-1,0]],[[X0,Y1],[0,-1,0],Y1-Y0,[1,0,0]]])plane([...o,TF-6],U,[0,0,1],l,h,[[0,0,l,h]],n,'paint',1.2)}
  cur.g='gf';plane([X0,Ya+3,0],[1,0,0],[0,1,0],X1-X0,Y1-Ya-3,[[0,0,X1-X0,Y1-Ya-3]],[0,0,1],'chevron',.6);   // floor under the upper flight
+ const SL=FF-CH;   // slab with floor finish
  const flight=(g,z0,low)=>{cur.g=g;cur.room=g==='gf'?'living':'lobby';
   for(let k=1;k<=9;k++){const x=X1-10*(k-1),z=z0+R*k;quad([x,Ya,z-R],[x,Y0,z-R],[x,Y0,z-1.1],[x,Ya,z-1.1],'trim',6,{flip:true});if(k<9)box(x-10,Y0,z-1.1,x+.9,Ya+.6,z,'walnut',{r:.35,seg:2,rot:true})}
   box(X0,Y0,z0+63-1.1,XL+.9,Y1,z0+63,'walnut',{r:.35,seg:2});quad([XL,YM,z0+54],[XL,Y1,z0+54],[XL,Y1,z0+61.9],[XL,YM,z0+61.9],'trim',6);
   for(let k=10;k<=18;k++){const x=XL+10*(k-10),z=z0+R*k;quad([x,Yb,z-R],[x,Y1,z-R],[x,Y1,z-1.1],[x,Yb,z-1.1],'trim',6,{flip:true});if(k<18)box(x-.9,Yb-.6,z-1.1,x+10,Y1,z,'walnut',{r:.35,seg:2,rot:true})}
   // sloped plaster under each flight and under the landing
   const sl=(ya,yb,f,a,b)=>quad([a,ya,f(a)],[a,yb,f(a)],[b,yb,f(b)],[b,ya,f(b)],'ceiling',7,{});
-  const s1=x=>Math.max(z0-6,nose(z0,x)-R-8.4),s2=x=>nose2(z0,x)-R-8.4;
-  if(!low)sl(Y0,YM,s1,X1,XL);quad([X0,Y0,z0+54],[X0,Y1,z0+54],[XL,Y1,z0+54],[XL,Y0,z0+54],'ceiling',7);sl(YM,Y1,s2,XL,X1);quad([X1,YM,s2(X1)],[X1,Y1,s2(X1)],[X1,Y1,z0+120],[X1,YM,z0+120],'trim',6);if(!low)quad([X1,YM,z0-6],[X1,Y0,z0-6],[X1,Y0,z0],[X1,YM,z0],'trim',6);
+  const s1=x=>Math.max(z0-SL,nose(z0,x)-R-8.4),s2=x=>nose2(z0,x)-R-8.4;
+  if(!low)sl(Y0,YM,s1,X1,XL);quad([X0,Y0,z0+54],[X0,Y1,z0+54],[XL,Y1,z0+54],[XL,Y0,z0+54],'ceiling',7);sl(YM,Y1,s2,XL,X1);quad([X1,YM,s2(X1)],[X1,Y1,s2(X1)],[X1,Y1,z0+CHS[g]],[X1,YM,z0+CHS[g]],'trim',6);if(!low)quad([X1,YM,z0-SL],[X1,Y0,z0-SL],[X1,Y0,z0],[X1,YM,z0],'trim',6);
   // white strings with black balusters and a walnut rail
   const st=(ya,yb,f,x0,x1,down)=>{for(let x=x0;x<x1;x+=10){const q=Math.min(x+10,x1),t=v=>f(v)+2.6,b=v=>down===null?Math.max(z0,0):f(v)-R-8.4;for(const[y,s]of[[ya,-1],[yb,1]])quad([x,y,b(x)],[q,y,b(q)],[q,y,t(q)],[x,y,t(x)],'trim',7,{flip:s>0});quad([x,ya,t(x)],[q,ya,t(q)],[q,yb,t(q)],[x,yb,t(x)],'trim',7)}
-   const n=Math.round((x1-x0-8)/4.2);for(let i=0;i<=n;i++){const x=x0+4+(x1-x0-8)*i/n,y=(ya+yb)/2;box(x-.3,y-.3,f(x)+2.6,x+.3,y+.3,f(x)+31.4,'black',{plain:1,t:12})}
-   const y=(ya+yb)/2;bar([x0,y,f(x0)+3.2],[x1,y,f(x1)+3.2],3.4,1.1,'walnut',{r:.35,seg:2});bar([x0-1,y,f(x0-1)+32.6],[x1+1,y,f(x1+1)+32.6],2.4,2,'walnut',{r:.8,seg:3})};
+   const n=Math.round((x1-x0-8)/4.2);for(let i=0;i<=n;i++){const x=x0+4+(x1-x0-8)*i/n,y=(ya+yb)/2;box(x-.3,y-.3,f(x)+2.6,x+.3,y+.3,f(x)+34.9,'black',{plain:1,t:12})}
+   const y=(ya+yb)/2;bar([x0,y,f(x0)+3.2],[x1,y,f(x1)+3.2],3.4,1.1,'walnut',{r:.35,seg:2});bar([x0-1,y,f(x0-1)+36.1],[x1+1,y,f(x1+1)+36.1],2.4,2,'walnut',{r:.8,seg:3})};
   st(Ya,YM,x=>nose(z0,x),XL,X1,low?null:1);st(YM,Yb,x=>nose2(z0,x),XL,X1,1);
   const post=(x,y,a,b)=>{box(x-2,y-2,a,x+2,y+2,b,'walnut',{r:.35,seg:2,rot:true});box(x-2.5,y-2.5,b,x+2.5,y+2.5,b+1,'walnut',{r:.3,seg:2});ball(x,y,b+2.4,1.9,'brass')};
-  if(low)post(X1+1.4,YM,0,42);post(XL-1.4,YM,z0+61,z0+63+42);post(X1+1.4,YM,z0+118,z0+126+42)};
+  if(low)post(X1+1.4,YM,0,46);post(XL-1.4,YM,z0+61,z0+63+46);post(X1+1.4,YM,z0+118,z0+126+46)};
  flight('gf',0,true);flight('ff',FF,false);
  // floor edges and the railing where the stairs come out at the top
- {cur.g='roof';const y0=Y0,y1=YM-2,x=X1+1.4,n=Math.round((y1-y0)/4.2);for(let i=1;i<n;i++)box(x-.3,y0+(y1-y0)*i/n-.3,TF+2.2,x+.3,y0+(y1-y0)*i/n+.3,TF+37,'black',{plain:1,t:16});box(x-1.7,y0,TF,x+1.7,y1,TF+2.2,'trim',{r:.4,seg:2});bar([x,y0,TF+38],[x,y1,TF+38],2.4,2,'walnut',{r:.8,seg:3})}}
+ {cur.g='roof';const y0=Y0,y1=YM-2,x=X1+1.4,n=Math.round((y1-y0)/4.2);for(let i=1;i<n;i++)box(x-.3,y0+(y1-y0)*i/n-.3,TF+2.2,x+.3,y0+(y1-y0)*i/n+.3,TF+39,'black',{plain:1,t:16});box(x-1.7,y0,TF,x+1.7,y1,TF+2.2,'trim',{r:.4,seg:2});bar([x,y0,TF+40],[x,y1,TF+40],2.4,2,'walnut',{r:.8,seg:3})}}
 // ---- wall tops (seen when the roof is off)
-for(const f of['gf','ff']){cur.g=f;cur.room='';const z=FZ[f]+CH-.06;for(const w of WALLS[f]){const[,ax,a,b,c,t]=w;const q=ax==='x'?[a,c,b,c+t]:[c,a,c+t,b];emit('cap',[q[0],q[1],z,q[2],q[1],z,q[2],q[3],z,q[0],q[3],z],[0,0,1,0,0,1,0,0,1,0,0,1],[0,0,1,0,1,1,0,1],[0,1,2,0,2,3])}}
+for(const f of['gf','ff']){cur.g=f;cur.room='';const z=FZ[f]+CHS[f]-.06;for(const w of WALLS[f]){const[,ax,a,b,c,t]=w;const q=ax==='x'?[a,c,b,c+t]:[c,a,c+t,b];emit('cap',[q[0],q[1],z,q[2],q[1],z,q[2],q[3],z,q[0],q[3],z],[0,0,1,0,0,1,0,0,1,0,0,1],[0,0,1,0,1,1,0,1],[0,1,2,0,2,3])}}
 // ---- outside: walls, balconies, roof, steps and garden
 {const out=(g,o,U,l,n,z0,z1,ops,mt)=>{cur.g=g;plane([...o,z0],U,[0,0,1],l,z1-z0,wallRects(l,z1-z0,ops),n,mt,2.2)};
- for(const f of['gf','ff']){const z=f==='ff'?FF:0,zb=f==='ff'?CH:0,zt=z+CH,S=[['Front',[0,0],[1,0,0],480,[0,-1,0]],['Rear',[0,453],[1,0,0],480,[0,1,0]],['North',[0,0],[0,1,0],453,[-1,0,0]],['South',[480,0],[0,1,0],453,[1,0,0]]];
-  for(const[nm,o,U,l,n]of S){const ops=WALLS[f].filter(w=>w[0].startsWith(nm)&&!w[0].includes('/')&&(nm!=='Rear'||w[0]==='Rear')&&(nm!=='Front'||w[0]==='Front')).flatMap(w=>w[6].map(k=>{const[a,b]=oz(w,k);return{k:k[0],u:k[1],v:k[2],z0:a+z-zb,z1:b+z-zb}})).sort((a,b)=>a.u-b.u);out(f,o,U,l,n,zb,zt,ops,f==='gf'?'ashlar':'groove');
+ for(const f of['gf','ff']){const z=f==='ff'?FF:0,zb=f==='ff'?CH:0,zt=z+CHS[f],S=[['Front',[0,0],[1,0,0],480,[0,-1,0]],['Rear',[0,453],[1,0,0],480,[0,1,0]],['North',[0,0],[0,1,0],453,[-1,0,0]],['South',[480,0],[0,1,0],453,[1,0,0]]];
+  for(const[nm,o,U,l,n]of S){const ops=WALLS[f].filter(w=>w[0].startsWith(nm)&&!w[0].includes('/')&&(nm!=='Rear'||w[0]==='Rear')&&(nm!=='Front'||w[0]==='Front')).flatMap(w=>w[6].map(k=>{const[a,b]=oz(w,k);return{k:k[0],u:k[1],v:k[2],z0:a+z-zb,z1:b+z-zb}})).concat(nm==='South'&&PLAN.screen?[{k:'screen',u:179.5,v:273.5,z0:f==='ff'?0:6,z1:f==='ff'?225-zb:CH}]:[]).sort((a,b)=>a.u-b.u);out(f,o,U,l,n,zb,zt,ops,f==='gf'?'ashlar':'groove');
    }}
 }

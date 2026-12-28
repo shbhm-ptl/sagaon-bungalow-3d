@@ -21,7 +21,7 @@ closet(O,198,348,282,444,245,396,.72,90);lb(O,'BATH',"12'-6\" x 5'-0\"",352,274,
 lb(O,'NEW BEDROOM',sz(187,187.5),132,150,.85);lb(O,'BATH',sz(86.5,90),58,244,.7);lb(O,'BEDROOM',"15'-0\" x 12'-0\"",350,30,.78)
 O['tint']=dict(ff=[(9,201,95.5,291,BA),(342,162,441,222,BA),(291,231,441,291,BA),(129,348,189,444,PO)],gf=[(342,162,441,222,BA),(348,231,441,291,BA),(198,300,471,444,KI)])
 def extra(p,f):
-    c=p.c;c.setStrokeGray(0)
+    c=p.c;c.setFillGray(1);c.setStrokeGray(0);p.lw(.12);p.rect(480.4,158,490,295,0,1);p.rect(473.4,179.5,482,273.5,0,1);[(p.line((474,y),(481,y+4.7)),p.line((481,y),(474,y+4.7))) for y in [179.5+4.7*i for i in range(20)]];p.line((474,179.5),(474,273.5));p.line((481,179.5),(481,273.5));c.setStrokeGray(0)
     if f=='gf':
         c.setFillColorRGB(1,.93,.6);p.lw(.25);p.rect(196,249.5,222,291);p.line((222,270),(214,270));label(p,'ELECTRICAL','cupboard',249,270,.6)
         a,b,x,y=PJ['rain']['box'];c.setDash([6,4]);p.lw(.2);c.setFillColorRGB(.90,.95,.98);p.rect(a,b,x,y);c.setDash();label(p,'RAIN TANK','underground',(a+x)/2,(b+y)/2,.7,1,90)
@@ -42,16 +42,86 @@ def roof(p):
     n=r['solar']['each'];g=r['solar']['size'][0]+1.2;p.lw(.18)
     for X,Y in r['solar']['at']:
         for k in range(n):c.setFillColorRGB(*SO);p.lw(.18);p.rect(X,Y+k*g,X+84.8,Y+k*g+44.6);p.lw(.06);[p.line((X+84.8*j/6,Y+k*g),(X+84.8*j/6,Y+k*g+44.6)) for j in range(1,6)]
-    label(p,'SOLAR PANELS','12, facing south',390,387,.86,.96);label(p,'OPEN TERRACE','',400,170,1.0)
+    label(p,'SOLAR PANELS','12, facing south',392,419,.86,.96);label(p,'OPEN TERRACE','',400,170,1.0)
     for q in r['pipes']:c.setFillColorRGB(.2,.45,.75);p.circ(*q,3.2)
 O['extra']=extra;O['roof']=roof
+if PJ['roof'].get('straight'):Q.ROOF=[(-48,-48),(198,-48),(198,0),(282,0),(282,-48),(528,-48),(528,501),(-48,501),(-48,-48)]   # left, back and right edges in one line
 def page(c):
     k=25.4/40;s=25.4/64;c.setFillGray(1);c.rect(0,0,841*MM,594*MM,stroke=0,fill=1);draw(c,O,'ff',(452,174),k);third(c,O,(112,338),s);draw(c,O,'gf',(131,97),s,True)
     c.setFillGray(0);c.setFont('PM',12*MM);c.drawString(40*MM,562*MM,'New plan');c.setFont('PR',12*MM);c.drawString(104*MM,562*MM,f"Version {PJ['version']}")
-    head(c,452-48*k,174+(453+48+34)*k,'UPPER FLOOR','3 bedrooms, 3 bathrooms, 3 walk-in closets');head(c,112-48*s,338+501*s+5,'ROOF','sloped front, open terrace at the back',5.6,4.4);head(c,112-48*s,97+453*s+6,'GROUND FLOOR','porch opens to both front terraces',5.6,4.4)
+    head(c,452-48*k,174+(453+48+34)*k,'UPPER FLOOR','3 bedrooms, 3 bathrooms, 3 walk-in closets');head(c,112-48*s,338+501*s+5,'ROOF','sloped front, straight edges at the back and sides',5.6,4.4);head(c,112-48*s,97+453*s+6,'GROUND FLOOR','porch opens to both front terraces',5.6,4.4)
     notes(c,['The pooja has the store on one side and a closet on the other. No bathroom touches it.','Nothing wet is above the kitchen and dining area. The bedroom and its closet are there instead.','All three upstairs bathrooms sit above a ground floor bathroom or the storage, so pipes run straight down.','The store has a sliding door to the back left balcony, which had no way in before.','Electrical cupboard under the stairs, with one pipe for all cables up to the roof.'],440,104,358,5.2)
-    c.setStrokeGray(.2);c.setLineWidth(.2*MM);c.line(40*MM,40*MM,801*MM,40*MM);c.setFillGray(0);c.setFont('PM',5.4*MM);c.drawString(40*MM,28*MM,'Bungalow, Sagaon: new plan');c.setFont('PR',4.2*MM);c.drawString(40*MM,20.5*MM,'Upper floor 1:40, other floors 1:64, on A1. For choosing a layout, not for construction.')
+    c.setStrokeGray(.2);c.setLineWidth(.2*MM);c.line(40*MM,40*MM,801*MM,40*MM);c.setFillGray(0);c.setFont('PM',5.4*MM);c.drawString(40*MM,28*MM,'Bungalow, Sagaon: new plan');c.setFont('PR',4.2*MM);c.drawString(40*MM,20.5*MM,f"Version {PJ['version']}, sheet 1 of 3. Upper floor 1:40, other floors 1:64, on A1. For choosing a layout, not for construction.")
     for x,col,t in((272,BA,'Bathroom'),(322,PO,'Pooja'),(362,CT,'Walk-in closet'),(424,ST_,'Stairs'),(462,KI,'Kitchen, dashed upstairs')):swatch(c,x,24.5,4.4,col,t)
     scale(c,560,26,12*k);north(c,790,26)
+lb(O,'LIVING',"22'-9\" x 15'-8\"",112,150,1.0,f='gf') if not [O['L'].__setitem__('gf',[l for l in O['L']['gf'] if l[0]!='LIVING'])][0] else None
+def fr(c,title,sub,n):
+    c.setFillGray(1);c.rect(0,0,841*MM,594*MM,stroke=0,fill=1);c.setFillGray(0);c.setFont('PM',12*MM);c.drawString(40*MM,562*MM,title);W=pdfmetrics.stringWidth(title,'PM',12*MM)/MM;c.setFont('PR',7*MM);c.drawString((46+W)*MM,562*MM,sub)
+    c.setStrokeGray(.2);c.setLineWidth(.2*MM);c.line(40*MM,40*MM,801*MM,40*MM);c.setFont('PM',5.4*MM);c.drawString(40*MM,28*MM,'Bungalow, Sagaon: new plan');c.setFont('PR',4.2*MM);c.drawString(40*MM,20.5*MM,f"Version {PJ['version']}, sheet {n} of 3. Sizes between bare brick walls, before plaster. The engineer sets the final sizes.")
+def page2(c):
+    k=25.4/36;fr(c,'Ground floor','with all sizes',2);draw(c,O,'gf',(300,150),k);scale(c,560,26,12*k);north(c,790,26)
+# ---------- sheet 3: a cut through the house from front to back, and the size check
+def ft(v):
+    s='-' if v<0 else '';v=abs(v);f,i=divmod(round(v*2)/2,12);return f"{s}{int(f)}'-{i:g}\""
+def page3(c):
+    fr(c,'Heights and size check','cut from the front to the back, through the stairs',3);k=25.4/42;X0,Z0=112,192;FF,TF=PJ['floors']['ff'],PJ['floors']['tf'];C=PJ['ceilings'];E=237+55.4*.66;EV=E+5;km=.62
+    px=lambda y:(X0+y*k)*MM;pz=lambda z:(Z0+z*k)*MM
+    def box(a,b,y,z,g=0,st=0):c.setFillGray(g);c.setStrokeGray(0);c.setLineWidth(.18*MM);c.rect(px(a),pz(b),(y-a)*k*MM,(z-b)*k*MM,stroke=st,fill=1)
+    def poly(P,g=None,rgb=None):
+        h=c.beginPath();h.moveTo(px(P[0][0]),pz(P[0][1]));[h.lineTo(px(a),pz(b)) for a,b in P[1:]];h.close();c.setStrokeGray(0);c.setLineWidth(.18*MM);c.setFillColorRGB(*(rgb or (g,g,g)));c.drawPath(h,stroke=1,fill=1)
+    def ln(a,b,y,z,w=.18,g=0):c.setStrokeGray(g);c.setLineWidth(w*MM);c.line(px(a),pz(b),px(y),pz(z))
+    TI=(.93,.84,.78)
+    # ground, raised terraces, foundations are left out on purpose
+    box(-66,-30,0,-2,.86,1);box(453,-30,519,-2,.86,1);box(0,-30,453,0,.86,1);c.setFillGray(.35);c.rect(px(-110),pz(-34),632*k*MM,4*k*MM,stroke=0,fill=1)
+    # slabs with finishes
+    box(-48,106,0,125,.55,1);box(453,106,501,125,.55,1);box(0,C['gf'],453,FF,.55,1);box(-48,237,501,TF,.55,1);box(0,FF+C['ff'],453,TF,.55,1)
+    # stairs: the well, the flights behind the cut and the half landings
+    for z in(FF,TF):box(201,z-(FF-C['gf'] if z==FF else 10)-.6,291,z+.6,1)
+    for z in(0,FF):
+        for i in range(9):box(201,z+7*i,243,z+7*i+7,.9,1)
+        for i in range(9):box(249,z+63+7*i,291,z+70+7*i,.8,1)
+        box(201,z+54,291,z+63,.55,1)
+    # cut walls: (y, from, to) with the openings of the front, the back and the walls along the stairs
+    for a,b,z0,z1 in((0,9,0,36),(0,9,96,C['gf']),(444,453,0,36),(444,453,96,C['gf']),(196.5,201,0,C['gf']),(291,300,0,C['gf']),(0,9,FF+96,FF+C['ff']),(444,453,FF+96,FF+C['ff']),(196.5,201,FF,FF+C['ff']),(291,300,FF,FF+C['ff']),(192,201,TF,TF+106),(291,300,TF,TF+106),(92,98,TF,EV+84*km-3)):box(a,z0,b,z1)
+    for y in(4.5,448.5):
+        ln(y,36,y,96,.5,.35);ln(y,FF,y,FF+96,.5,.35)
+    # roof: front slope, stair room roof, edges and railings
+    ridge=EV+130*km;poly([(-74,EV-7),(-70,EV),(60,ridge),(106,EV+84*km),(106,EV+84*km-5),(60,ridge-6),(-66,EV-7)],rgb=TI);zs=TF+134;poly([(178,zs-28),(178,zs),(246,zs+68*.8),(314,zs),(314,zs-28)],rgb=TI);box(192,TF+100,300,TF+106,.55,1)
+    c.setStrokeColorRGB(.1,.4,.7);c.setLineWidth(1*MM);c.line(px(302),pz(zs+12*.8+3),px(264),pz(zs+50*.8+3))
+    box(492,TF,501,E,.55,1);box(493,E,500,TF+43.8,.8,1);box(-48,237,-39,EV-7,.55,1)
+    for y in(-44,497):box(y-2,125,y+2,166,.8,1);box(y-4 if y<0 else y-5,125,y+4 if y>0 else y+5,133,.55,1)
+    for y0,y1 in((350,484),):   # solar panels, seen from the side
+        box(y0,TF+14,y1,TF+43,.8,1);c.setFillGray(0);c.setFont('PR',3.4*MM);c.drawCentredString(px((y0+y1)/2),pz(TF+26),'SOLAR')
+    box(20.2,TF+22,63.8,TF+66,1,1);box(20,TF,64,TF+22,.9,1);c.setFillGray(0);c.setFont('PR',3.2*MM);c.drawCentredString(px(42),pz(TF+42),'TANK')
+    c.setFont('PR',4*MM)
+    for t,y,z in(('LIVING',100,60),('BEDROOM 1',372,60),('NEW BEDROOM',100,FF+60),('STORE',372,FF+60),('STAIR ROOM',246,TF+78),('OPEN TERRACE',400,TF+62),('STAIRS',246,40)):c.setFillGray(1);w=pdfmetrics.stringWidth(t,'PR',4*MM);c.rect(px(y)-w/2-2,pz(z)-3,w+4,4*MM+3,stroke=0,fill=1);c.setFillGray(0);c.drawCentredString(px(y),pz(z),t)
+    c.setFont('PR',4.4*MM);c.drawString(px(-110),pz(-52),'FRONT, road side');c.drawRightString(px(522),pz(-52),'BACK')
+    # levels on the right
+    lv=[(-30,'Ground outside'),(0,'Ground floor'),(C['gf'],'Ceiling'),(FF,'Upper floor'),(FF+C['ff'],'Ceiling'),(TF,'Roof terrace'),(TF+43.8,'Top of roof railing'),(ridge,'Top of front slope'),(zs+68*.8,'Top of stair room roof')];last=-1e9
+    for z,t in lv:
+        c.setStrokeGray(.55);c.setLineWidth(.12*MM);c.setDash([4,3]);yy=max(pz(z),last+6.2*MM);c.line(px(526),pz(z),px(560),pz(z));c.setDash();c.line(px(560),pz(z),px(572),yy);last=yy;c.setFillGray(0);c.setFont('PM',4.4*MM);c.drawString(px(576),yy-1.4*MM,('+' if z>0 else '')+ft(z));c.setFont('PR',4.4*MM);c.drawString(px(576)+24*MM,yy-1.4*MM,t)
+    # inside heights on the left
+    def dim(y,a,b):
+        c.setStrokeGray(0);c.setLineWidth(.15*MM);c.line(px(y),pz(a),px(y),pz(b))
+        for z in(a,b):c.line(px(y-4),pz(z)-1.2*MM,px(y+4),pz(z)+1.2*MM)
+        c.saveState();c.translate(px(y)-1.2*MM,pz((a+b)/2));c.rotate(90);c.setFont('PR',4*MM);w=pdfmetrics.stringWidth(ft(b-a),'PR',4*MM);c.setFillGray(1);c.rect(-w/2-2,-1.5,w+4,4*MM,stroke=0,fill=1);c.setFillGray(0);c.drawCentredString(0,0,ft(b-a));c.restoreState()
+    for y,a,b in((-100,-30,0),(-100,0,FF),(-100,FF,TF),(40,0,C['gf']),(40,FF,FF+C['ff']),(165,0,36),(165,36,96),(-62,125,166),(474,TF,TF+43.8)):dim(y,a,b)
+    # the check
+    rows=[('What','In this model','Rule or real product'),
+     ('Room height','9\'-10" ground, 9\'-8" upstairs','at least 9\'-0\u00bc" (2.75 m)'),('Floor to floor','10\'-6"','18 steps of 7"'),('Stair steps','7" high, 10" deep','up to 7\u00bd" high, at least 9\u00be" deep'),('Stair width','3\'-6" each flight','at least 2\'-6" (75 cm) in a private house'),
+     ('Stair rail, from the step','3\'-5"','at least 3\'-3" (1 m)'),('Balcony railing','3\'-5"','3\'-3" to 3\'-11" (1 to 1.2 m)'),('Roof railing','3\'-8", posts 3\'-11"','3\'-3" to 3\'-11" (1 to 1.2 m)'),('Balcony, total width','4\'-0"','3\'-3" to 6\'-7" (1 to 2 m)'),
+     ('Floor above the ground','2\'-6"','at least 1\'-0" (30 cm), 1\'-6" over flood level'),('Bathroom doors','2\'-6"','at least 2\'-5\u00bd" (75 cm)'),('Bedroom doors','3\'-3"',''),('Main door','5\'-0" x 7\'-0"','at least 2\'-11\u00bd" (90 cm)'),
+     ('Smallest bathroom','7\'-9" x 5\'-0", 39 sq ft','at least 16 sq ft (1.5 sq m)'),('Windows, share of the floor','16% or more, but see the last note','at least 10%'),('Walls','9" outside, 4\u00bd" or 9" inside','brick, 230 mm and 115 mm'),
+     ('Slab upstairs','8" with plaster and floor','5" slab is an assumption'),('Roof slab','10" with waterproofing','5" slab, 4" waterproofing'),('Front roof slope','32 degrees',''),('Water tanks','43\u00bd" across, 49" high','1,000 litre tank: 1,105 x 1,240 mm'),('Solar panels','44\u00be" x 89\u00be", 19 degrees','1,134 x 2,278 mm panel')]
+    x=(540,614,694);y=528;c.setFillGray(0)
+    for i,r in enumerate(rows):
+        c.setFont('PM' if i==0 else 'PR',4.5*MM)
+        for q,t in zip(x,r):c.drawString(q*MM,y*MM,t)
+        c.setStrokeGray(.75 if i else .1);c.setLineWidth(.12*MM);c.line(540*MM,(y-2.8)*MM,801*MM,(y-2.8)*MM);y-=9.4
+    c.setFont('PR',3.9*MM);c.drawString(540*MM,(y-1)*MM,'Rules: Maharashtra building rules (UDCPR 2020), chapter 9.');y-=14
+    c.setFont('PM',5.2*MM);c.drawString(540*MM,y*MM,'Only the engineer can settle these');y-=9;c.setFont('PR',4.5*MM)
+    for t in('Foundations, after a soil test.','Columns, beams and steel. They are not in this model yet. Columns can be','  wider than the 9" walls and then show in some room corners.','Beams under the upstairs walls that stand over the open living room.','The 4-foot roof overhang with the stone railing on its edge.','The final slab thickness, which moves the heights by an inch or two.','Front right bedroom upstairs: its only opening is the glass balcony door.','  Ask if that counts as its window, or add one on the side wall.'):
+        if not t.startswith(' '):c.circ=None;c.setFillGray(0);c.circle(542*MM,(y+1.5)*MM,.7*MM,stroke=0,fill=1)
+        c.drawString(546*MM,y*MM,t.strip());y-=7.4
 if __name__=='__main__':
-    c=canvas.Canvas(ROOT+'/plans/New_Plan.pdf',pagesize=(841*MM,594*MM),initialFontName='PR');c.setTitle('Sagaon bungalow, new plan');page(c);c.showPage();c.save()
+    c=canvas.Canvas(ROOT+'/plans/New_Plan.pdf',pagesize=(841*MM,594*MM),initialFontName='PR');c.setTitle('Sagaon bungalow, new plan');page(c);c.showPage();page2(c);c.showPage();page3(c);c.showPage();c.save()

@@ -2,6 +2,8 @@
  "name": "New plan",
  "units": "inches; x = right on the sheet (south), y = up on the sheet (east, rear), z = up",
  "floors": {"gf": 0, "ff": 126, "tf": 252},
+ "ceilings": {"note": "clear height. Above the ground floor 8 inches: plaster, 5 inch slab, floor. Above the upper floor 10 inches: plaster, 5 inch slab, 4 inches of waterproofing with slope, tile", "gf": 118, "ff": 116, "tf": 100},
+ "screen": true,
  "stairs": {
   "x": [100, 222],
   "y": [201, 291],
@@ -81,7 +83,7 @@
   "living": {
    "f": "gf",
    "label": "Living room",
-   "size": "23'-6\" x 22'-9\"",
+   "size": "22'-9\" x 15'-8\" plus the stairs side",
    "poly": [
     [9, 9],
     [282, 9],
@@ -172,13 +174,14 @@
    "sky": [112, 210, 212, 282]
   }
  },
- "version": 2,
+ "version": 3,
  "roof": {
-  "note": "style 3: tiled slope over the front with a triangle over the entrance; open terrace at the back; tank room behind the front slope; sunroof on the back slope of the stair room",
+  "note": "style 3: tiled slope over the front with a triangle over the entrance; open terrace at the back with straight edges; tank room behind the front slope; sunroof on the back slope of the stair room",
   "style": 3,
+  "straight": true,
   "skylight": [112, 210, 212, 282],
-  "tanks": [[286, 28], [286, 72]],
-  "solar": {"at": [[290, 318], [405, 318], [-30, 318], [75, 318]], "each": 3, "size": [44.6, 89.7], "tilt": 19},
+  "tanks": [[262.5, 42], [311.5, 42]],
+  "solar": {"at": [[290, 350], [410, 350], [-34, 350], [80, 350]], "each": 3, "size": [44.6, 89.7], "tilt": 19},
   "pipes": [[-2.8, 190], [-2.8, 288], [204, 455.8], [276, 455.8]]
  },
  "rain": {
