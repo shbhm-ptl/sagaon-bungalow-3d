@@ -72,6 +72,7 @@ Note: `./run.sh web` works out the light with Embree and has only been run on Li
 - This is for choosing a layout. An engineer still has to check the structure: the new floor over the living room, the stair openings, the balconies and the roof.
 - The new plan is what gets built by default. For the older Plan A, put `PLAN=plan_a` in front of the command, for example `PLAN=plan_a ./run.sh model`. The Blender file, the pictures and the video in this folder are still Plan A. They will be made again when the plan is settled.
 - `python3 tools/plans/sheet.py` draws the floor plan sheet again.
+- Roof ideas: put `ROOF=1` to `ROOF=4` in front of the command to try a sloped roof (1 full slope, 2 slope round the edge, 3 front slope with a pediment, 4 slope above an open terrace). Without it the roof is flat.
 - The look of the outside is a first idea based on the reference photo.
 
 ## Credits
