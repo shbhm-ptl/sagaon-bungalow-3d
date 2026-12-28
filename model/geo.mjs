@@ -1,7 +1,8 @@
 // Geometry kernel. Everything is in plan inches: x = south, y = east (rear), z = up.
 import * as THREE from 'three';import fs from 'fs';
 export const parts=[], charts=[], lights=[], items=[], mirrors=[];
-const TS=process.env.FOR==='blender'?1e4:1;   // the browser version needs flat parts cut into small pieces to hold its baked light, Blender does not
+const DRAW=process.env.FOR==='drawing',TS=process.env.FOR==='blender'||DRAW?1e4:1;   // drawings: sharp edges, so every one becomes a clean line
+//    // the browser version needs flat parts cut into small pieces to hold its baked light, Blender does not
 let M=new THREE.Matrix4(); const S=[]; export const cur={g:'gf',room:''};
 const v3=(a)=>new THREE.Vector3(a[0],a[1],a[2]);
 export function at(x,y,z,rz,fn,rx=0,ry=0,s=1){ S.push(M.clone());
@@ -20,6 +21,7 @@ export const noise=(x,y,z=0)=>{const X=Math.floor(x),Y=Math.floor(y),Z=Math.floo
   for(let i=0;i<8;i++){const a=i&1,b=(i>>1)&1,c=i>>2;r+=h3(X+a,Y+b,Z+c)*(a?u:1-u)*(b?v:1-v)*(c?w:1-w);}return r*2-1};
 // ---- rounded, subdivided box
 export function box(x0,y0,z0,x1,y1,z1,mat,o={}){
+  if(DRAW&&!o.disp)o={...o,plain:1};
   if(x1<x0)[x0,x1]=[x1,x0];if(y1<y0)[y0,y1]=[y1,y0];if(z1<z0)[z0,z1]=[z1,z0];
   const c=[(x0+x1)/2,(y0+y1)/2,(z0+z1)/2],h=[(x1-x0)/2,(y1-y0)/2,(z1-z0)/2],mn=Math.min(...h);
   const r=Math.min(o.r??0.14,mn*0.98),seg=o.seg??(r>0.6?3:1),t=(o.t??7)*(o.disp?1:TS),L=h.map(H=>{const a=[];for(let k=seg;k>=0;k--)a.push(-H+r-r*Math.tan(k/seg*Math.PI/4));const n=Math.max(1,Math.ceil((2*H-2*r)/t));for(let k=1;k<=n;k++)a.push(-H+r+(2*H-2*r)*k/n);for(let k=1;k<=seg;k++)a.push(H-r+r*Math.tan(k/seg*Math.PI/4));return a});
@@ -54,7 +56,8 @@ export function loft(R,mat,o={}){const N=o.n??32;const ring=(r,k)=>{const a=k/N*
 export const cyl=(x,y,z0,z1,r,mat,o={})=>loft([[z0,r,r,2,x,y],[z1,r,r,2,x,y]],mat,{n:o.n??20,...o});
 export function ball(x,y,z,r,mat,n=20){const R=[];for(let i=0;i<=n/2;i++){const a=-Math.PI/2+Math.PI*i/(n/2);R.push([z+r*Math.sin(a),Math.max(r*Math.cos(a),.001),Math.max(r*Math.cos(a),.001),2,x,y])}loft(R,mat,{n,top:false,bot:false,t:99})}
 export function tube(pts,r,mat,o={}){const c=o.sharp?null:new THREE.CatmullRomCurve3(pts.map(v3));const path=c??(()=>{const q=new THREE.CurvePath();for(let i=1;i<pts.length;i++)q.add(new THREE.LineCurve3(v3(pts[i-1]),v3(pts[i])));return q})();
-  const g=new THREE.TubeGeometry(path,o.seg??Math.max(2,pts.length*5),r,o.n??8,o.closed??false);emit(mat,[...g.attributes.position.array],[...g.attributes.normal.array],[...g.attributes.uv.array].map((v,i)=>v*(i%2?r*6:20)),[...g.index.array]);if(!o.closed&&!o.nocap)for(const q of[pts[0],pts[pts.length-1]])ball(q[0],q[1],q[2],r*.999,mat,8)}
+  const g=new THREE.TubeGeometry(path,(o.seg??Math.max(2,pts.length*5))*(DRAW&&!o.sharp?2:1),r,DRAW?14:o.n??8,o.closed??false);emit(mat,[...g.attributes.position.array],[...g.attributes.normal.array],[...g.attributes.uv.array].map((v,i)=>v*(i%2?r*6:20)),[...g.index.array]);if(DRAW&&!o.closed&&!o.nocap){const q=g.attributes.position.array,m=15,t=q.length/3-m;for(const[a,s]of[[0,-1],[t,1]]){const c=[0,1,2].map(k=>{let v=0;for(let i=0;i<14;i++)v+=q[(a+i)*3+k];return v/14}),p=[...c],ix=[];for(let i=0;i<m;i++)p.push(q[(a+i)*3],q[(a+i)*3+1],q[(a+i)*3+2]);const e=[0,1,2].map(k=>(q[(t+(a?0:-t+m))*3+k]-q[(a?t-m:0)*3+k])*s),l=Math.hypot(...e)||1;for(let i=1;i<m;i++)ix.push(0,i,i+1);emit(mat,p,Array.from({length:m+1},()=>e.map(v=>v/l)).flat(),new Array((m+1)*2).fill(0),ix)}}
+  if(!DRAW&&!o.closed&&!o.nocap)for(const q of[pts[0],pts[pts.length-1]])ball(q[0],q[1],q[2],r*.999,mat,8)}
 // straight bar between two points with a rectangular section
 export function bar(a,b,w,h,mat,o={}){const A=v3(a),B=v3(b),d=B.clone().sub(A),l=d.length();const rz=Math.atan2(d.y,d.x)*180/Math.PI,ry=-Math.asin(d.z/l)*180/Math.PI;at(a[0],a[1],a[2],rz,()=>box(0,-w/2,-h/2,l,w/2,h/2,mat,o),0,ry)}
 // ---- implicit surface (surface nets)

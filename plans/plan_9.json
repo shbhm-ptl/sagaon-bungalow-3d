@@ -118,7 +118,7 @@
   "lobby": {
    "f": "ff",
    "label": "Upper hall",
-   "size": "4'-0\" wide",
+   "size": "3'-3\" to 5'-0\" wide",
    "poly": [
     [200.5, 154.5],
     [282, 154.5],
@@ -174,7 +174,14 @@
    "sky": [112, 210, 212, 282]
   }
  },
- "version": 3,
+ "version": 4,
+ "date": "27 Dec 2026",
+ "history": [
+  [1, "27 Dec 2026", "Rooms, water tanks, sunroof, solar, rain pipes"],
+  [2, "27 Dec 2026", "Roof 3 with tank room"],
+  [3, "27 Dec 2026", "Straight roof edges, real sizes checked"],
+  [4, "27 Dec 2026", "Rain tank and gutters moved, full drawing set"]
+ ],
  "roof": {
   "note": "style 3: tiled slope over the front with a triangle over the entrance; open terrace at the back with straight edges; tank room behind the front slope; sunroof on the back slope of the stair room",
   "style": 3,
@@ -185,10 +192,10 @@
   "pipes": [[-2.8, 190], [-2.8, 288], [204, 455.8], [276, 455.8]]
  },
  "rain": {
-  "note": "underground rain tank in the left yard, inside size 6'-4\" x 11'-8\" x 5'-0\" deep",
-  "box": [-146, 300, -70, 440],
-  "filter": [-108, 462],
-  "pit": [-108, 560]
+  "note": "underground rain tank in the left yard, inside size 6'-4\" x 11'-8\" x 5'-0\" deep, 5'-0\" clear of the terrace wall",
+  "box": [-202, 300, -126, 440],
+  "filter": [-164, 464],
+  "pit": [-164, 590]
  },
  "cupboard": {
   "note": "electrical cupboard under the upper flight, doors facing the passage: meter, inverter and batteries, internet box; one vertical cable pipe from here to the roof",

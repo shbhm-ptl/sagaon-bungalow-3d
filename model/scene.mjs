@@ -69,7 +69,7 @@ for(const i of fl){const r=rect(i);for(const w of WALLS[i.floor]){const b=w[1]==
  for(const[f,x,y,a,w]of LEAVES)if(f===i.floor){const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180),q=[x+Math.min(0,c*w)-1,y+Math.min(0,s*w)-1,x+Math.max(0,c*w)+1,y+Math.max(0,s*w)+1];if(ov(r,q))bad.push(['door leaf',i.room,i.type,r.map(Math.round),q.map(Math.round)])}}
 console.log('items',items.length,'problems',bad.length);for(const b of bad)console.log(JSON.stringify(b));
 // ---------- export
-Object.assign(MATS,assetMats);const TX=[...TEX,...new Set(Object.values(assetMats).map(m=>m.tex).filter(Boolean))];const OUT=process.env.FOR==='blender'?'out/blender/':'out/';fs.mkdirSync(OUT,{recursive:true});
+Object.assign(MATS,assetMats);const TX=[...TEX,...new Set(Object.values(assetMats).map(m=>m.tex).filter(Boolean))];const OUT=process.env.FOR==='blender'?'out/blender/':process.env.FOR==='drawing'?'out/drawings/model/':'out/';fs.mkdirSync(OUT,{recursive:true});
 const S=.0254,names=Object.keys(MATS),groups=['gf','ff','roof','hang','site','doorL','doorR'];
 // shelf-pack the light map
 const RS=+(process.env.RS??1);for(const c of charts)c.res*=RS;const AW=RS>1.4?2048:4096;let AH=0;const pad=3;{const c=charts.map(c=>({c,w:Math.ceil(c.w/c.res)+1+2*pad,h:Math.ceil(c.h/c.res)+1+2*pad}));for(const q of c)if(q.h>q.w){[q.w,q.h]=[q.h,q.w];q.c.rot=1}c.sort((a,b)=>b.h-a.h);const sh=[];for(const q of c){let s=sh.find(s=>s.x+q.w<=AW&&q.h<=s.h);if(!s){s={x:0,y:AH,h:q.h};sh.push(s);AH+=q.h}q.c.ax=s.x+pad;q.c.ay=s.y+pad;q.c.aw=q.w-2*pad;q.c.ah=q.h-2*pad;s.x+=q.w}}

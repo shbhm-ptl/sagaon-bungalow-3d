@@ -5,7 +5,7 @@ The house as a full 3D model: ground floor, upper floor with 3 bedrooms, and one
 | File | What it is |
 |---|---|
 | `bungalow_plan_a.blend` | The finished model of Plan A. Open it in Blender 5.3 or newer. Everything is inside the file. |
-| `plans/plan_9.json`, `plans/Plan_9.pdf` | Plan 9, as numbers and as drawings: ground floor, upper floor, roof, heights. `plans/NOTES.md` lists what was decided. |
+| `plans/plan_9.json`, `plans/Plan_9.pdf` | Plan 9, as numbers and as a set of ten drawing sheets for the engineer (list below). `plans/NOTES.md` lists what was decided. |
 | `browser/Sagaon_Bungalow_Plan_9.html` | Plan 9 in 3D for any web browser. |
 | `browser/Sagaon_Bungalow_Plan_A.html` | Plan A in 3D for any web browser, on a phone or computer. One file, nothing to install. |
 | `plans/plan_a.json` | The plan itself: walls, doors, windows, rooms and stairs, in inches. |
@@ -43,6 +43,25 @@ When they are done, bring the frames together on one Mac. `mini` is a Mac's name
 
 If frames are missing it says how many, and `./run.sh video` makes just those. The video ends up in `renders/`.
 
+## The drawing set
+
+`plans/Plan_9.pdf` has ten sheets in A1. The scales also work on A3, at half the size: 1:50 becomes 1:100.
+
+| Sheet | Drawing |
+|---|---|
+| A-00 | Cover, areas and main sizes |
+| A-01 | Ground floor plan, furniture, room list, doors and windows |
+| A-02 | Upper floor plan, the same |
+| A-03 | Roof plan: slopes, drains, solar panels, tank room |
+| A-04 | Elevations: front, back, left, right |
+| A-05 | Sections: four cuts through the house |
+| A-06 | Stairs, roof edge, balcony edge, tiled slope, floor layers |
+| A-07 | Doors and windows |
+| A-08 | Water, waste, rain and power |
+| A-09 | Points for the engineer: rule check, beams to plan, open questions |
+
+`./run.sh drawings` makes it again after a change. The elevations and sections are drawn from the 3D model, the plans and lists from `plans/plan_9.json`, so they always match. The version number and the list of versions are in `plans/plan_9.json` too: raise them with every change. The cover picture is `tools/drawings/cover.jpg`, rendered in Blender.
+
 ## Change it and build it again
 
 The same commands work on a Mac and on a Linux machine without a screen, so the work can move between the two. GitHub holds the main copy.
@@ -53,6 +72,7 @@ The same commands work on a Mac and on a Linux machine without a screen, so the 
 ./run.sh blend                                  # 3D shapes -> bungalow_plan_a.blend
 ./run.sh pictures --cam 10,21 --samples 512     # pictures into renders/, uses the Mac's graphics chip
 ./run.sh web                                    # the browser version (see the note)
+./run.sh drawings                               # the drawing set, plans/Plan_9.pdf
 ```
 
 Note: `./run.sh web` works out the light with Embree and has only been run on Linux so far.
@@ -63,6 +83,7 @@ Note: `./run.sh web` works out the light with Embree and has only been run on Li
 | `model/` | code that turns the plan into walls, stairs, furniture, the outside and the garden |
 | `blender/` | code that builds the Blender file: materials, sky, lamps, cameras, cloth |
 | `web/` | the browser version |
+| `tools/drawings/` | code that makes the drawing set |
 | `assets/` | textures, trees, cloth and the list of ready-made models |
 
 `assets/cache/` is not stored here. The build downloads those files from Poly Haven when it needs them.
@@ -78,7 +99,6 @@ Nothing is ever called "new". Plans, roofs and rooms have a number that stays th
 
 - This is for choosing a layout. An engineer still has to check the structure: the floor over the living room, the stair openings, the balconies and the roof.
 - Plan 9 is what gets built by default. For Plan A, put `PLAN=plan_a` in front of the command, for example `PLAN=plan_a ./run.sh model`. The Blender file, the pictures and the video in this folder are still Plan A. They will be made again when the plan is settled.
-- `python3 tools/plans/sheet.py` draws the plan sheets again.
 - Roof ideas: put `ROOF=1` to `ROOF=4` in front of the command to try a sloped roof (1 full slope, 2 slope round the edge, 3 front slope with a pediment, 4 slope above an open terrace). Without it you get Roof 3, the one that was picked.
 - The look of the outside is a first idea based on the reference photo.
 

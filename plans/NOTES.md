@@ -18,7 +18,7 @@
 **Water**
 
 - Two 1,000 litre tanks in a tank room behind the front slope, open to the terrace through a double door. Full, they weigh about 2 tonnes together. They stand side by side, on both sides of the wall between the living room and bedroom 2, so the engineer can carry them on that wall line. They are only about 6 to 9 feet above the upstairs showers, so plan a small pressure pump.
-- Four rain pipes (blue dots on the plan) lead to an underground tank in the left yard, then to a pit that lets extra water soak into the ground.
+- Four rain pipes (blue dots on the plan) lead to an underground tank in the left yard, 5'-0" clear of the terrace wall, then to a pit that lets extra water soak into the ground.
 - Waterproofing on the roof, balconies, bathrooms and around the sunroof. Balcony floors lower than the rooms, each with its own drain.
 
 **Power and cables**
@@ -29,7 +29,7 @@
 
 **Sizes**
 
-- All sizes are in `Plan_9.pdf`: sheet 1 ground floor, 2 upper floor, 3 roof, 4 heights and size check. `blender/measure.py` measures the finished 3D model from wall to wall and floor to ceiling and compares it with the plan. All 20 rooms match.
+- All sizes are in `Plan_9.pdf`, ten sheets from A-00 (cover) to A-09 (points for the engineer). The README has the list. `blender/measure.py` measures the finished 3D model from wall to wall and floor to ceiling and compares it with the plan. All 20 rooms match.
 - Room sizes are between bare brick walls. Plaster takes about half an inch off each side.
 - Ceilings are 9'-10" on the ground floor and 9'-8" upstairs. That leaves 8 and 10 inches for plaster, a 5 inch slab, waterproofing and floor.
 - Railings: stairs and balconies 3'-5", roof 3'-8" with 3'-11" posts. Garden wall 4'-11".
@@ -39,7 +39,8 @@
 **Not in the model, the engineer decides**
 
 - Foundations, columns, beams and steel. Columns can be wider than the 9 inch walls and then show in some room corners.
-- Beams under the upstairs walls that stand over the open living room.
+- Beams under the upstairs walls that stand over the open living room. Sheet A-09 marks them in red, about 70 feet in all.
+- Fixing of the moldings at the roof and balcony edges. They must be light parts (GRC or coated foam) on a slim concrete edge, because solid concrete is too heavy for a 4'-0" overhang.
 
 **Still open**
 
@@ -47,4 +48,5 @@
 - Column positions, slab thickness and floor height (drawn at 10'-6" floor to floor).
 - Bedroom 4: its only opening is the glass balcony door. Ask if that counts as its window, or add one on the side wall.
 - The pooja has no window. A small vent high up in the back wall would let the lamp and incense smoke out.
-- Position and size of the rain tank, away from the foundations.
+- The upper hall is only 3'-3" (0.99 m) wide in front of the pooja and storage 2. The rule for corridors is 1.0 m. Making the pooja and walk-in closet 3 between 6 and 9 inches shorter gives 3'-9" or 4'-0".
+- Position and size of the rain tank. It needs the plot survey.

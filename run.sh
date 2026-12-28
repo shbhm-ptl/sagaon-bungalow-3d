@@ -9,6 +9,7 @@
 #   ./run.sh join       put the frames together into one video. Name the other Macs or folders to copy frames from first: ./run.sh join mini ~/Downloads/video
 #   ./run.sh measure    measure the finished model and compare it with the plan
 #   ./run.sh web        make the browser version, out/Sagaon_Bungalow_Plan_9.html
+#   ./run.sh drawings   make the drawing set for the engineer, plans/Plan_9.pdf
 #   ./run.sh all        model + blend + web
 set -e
 cd "$(dirname "$0")"
@@ -25,7 +26,9 @@ case "$1" in
     npm install
     if [ "$(uname)" = Darwin ]; then
       [ -x "$APP" ] || echo "Install Blender 5.3 from https://www.blender.org/download/ and put it in Applications."
-    else python3 -m pip install bpy==5.3.1 pillow scipy fonttools brotli; fi ;;
+    else python3 -m pip install bpy==5.3.1 pillow scipy fonttools brotli; fi
+    python3 -m pip install numpy opencv-python-headless reportlab pillow   # for the drawings
+    ;;
   model) model/build.sh ;;
   blend) blender_run blender/build_blend.py ;;
   open) open -a Blender bungalow_plan_a.blend ;;
@@ -44,6 +47,7 @@ case "$1" in
     blender_run blender/join.py | grep -E '>>>|rror' ; [ "$(uname)" != Darwin ] || open -R renders/Sagaon_Bungalow_Plan_A_walkthrough.mp4 2>/dev/null || true ;;
   measure) blender_run blender/measure.py ;;
   web) python3 web/bake.py 01 && python3 web/patch.py light && node web/export.mjs && python3 web/pack.py ;;
+  drawings) FOR=drawing node model/scene.mjs && python3 tools/drawings/views.py && python3 tools/drawings/sheets.py ;;
   all) model/build.sh && blender_run blender/build_blend.py && "$0" web ;;
-  *) sed -n 2,12p "$0" ;;
+  *) sed -n 2,13p "$0" ;;
 esac
