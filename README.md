@@ -1,6 +1,6 @@
 # Sagaon bungalow in 3D
 
-The house as a full 3D model: ground floor, upper floor with 3 bedrooms, and one staircase that goes up to the roof terrace. The current plan is **Plan 10** with **Roof 5** and balcony style 1: the engineer's own ground floor, 11'-6" ceilings and three suites upstairs. Plan 9 and Plans A to H came before it.
+The house as a full 3D model: ground floor, upper floor with 3 bedrooms, and one staircase that goes up to the roof terrace. The current plan is **Plan 10** with **Roof 5** and the original balconies (white stone posts, black iron railing): the engineer's own ground floor, 11'-6" ceilings and three suites upstairs. Plan 9 and Plans A to H came before it.
 
 | File | What it is |
 |---|---|
@@ -68,7 +68,7 @@ If frames are missing it says how many, and `./run.sh video` makes just those. T
 `plans/Plans_10_11_12.pdf` shows three upper floors on the engineer's own ground floor, with 11'-6" ceilings, Roof 5 and three balcony styles. Plan 10 was picked from these on 28 December 2026. Plans 11 and 12 are drawings only.
 
 - `./run.sh options` draws the sheets again (`tools/drawings/options.py`, plan pictures in `out/drawings/options/`).
-- To see another balcony style on Plan 10, put `BALCONY=2` or `BALCONY=3` in front of `./run.sh model`.
+- To try another balcony on Plan 10, put one of these in front of `./run.sh model`: `BALCONY=1` glass with terracotta corners, `2` cream screens with dark slats, `3` terracotta screens, `5` white stone balusters.
 
 ## Change it and build it again
 

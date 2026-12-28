@@ -1,11 +1,11 @@
-# Plan 10, version 1: what was decided and what the engineer needs to know
+# Plan 10, version 2: what was decided and what the engineer needs to know
 
 **Decided**
 
 - Ground floor: walls, doors, windows and stairs exactly as in the engineer's drawing. Upper floor: Plan 10, three suites.
 - Ceilings 11'-6" clear on both floors, so floor to floor is 12'-2". Doors 8'-0", big windows and sliding doors up to 8'-8".
 - Roof 5: flat terrace with a deep molded edge, stair room and tank room under one tiled roof, open frame in front. The edge steps back only at the front, over the entrance. Left, back and right are straight.
-- Balcony style 1 (stone posts, glass, terracotta corner panels, wood handrail) is used until one is picked.
+- Balconies: the original ones, white stone posts and a black iron railing, 3'-5" high. Version 1 had glass with terracotta corners, which was dropped on 28 December 2026. The roof did not change.
 - The space under the engineer's stairs is closed: storage and the electrical cupboard, doors facing the passage.
 
 **For the engineer**

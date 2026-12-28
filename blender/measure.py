@@ -53,7 +53,7 @@ if __name__=='__main__':
     hi=lambda pts,z:max(top(x,y,z) for x,y in pts)
     row=lambda a,m,w:print(f"{'ok ' if abs(m-w)<.3 else 'CHECK'} {a:44} {m:6.1f} in  = {feet(m)}   meant {w}")
     if P['stairs'].get('shape'):   # Plan 10
-        row('balcony railing above the balcony floor',hi([(60+i*.5,-44.6) for i in range(8)],250)-145,41.5);row('roof railing above the terrace',hi([(522.4+i*.2,350.3) for i in range(8)],380)-294,42)
+        row('balcony railing above the balcony floor',hi([(60+i*.5,-44.6) for i in range(8)],250)-145,41);row('roof railing above the terrace',hi([(522.4+i*.2,350.3) for i in range(8)],380)-294,42)
         row('stair rail above the front edge of a step',hi([(137.2,241.6+i*.2) for i in range(10)],160)-16*5.84,41);row('upper stair rail above the front edge of a step',hi([(177,244.6+i*.2) for i in range(10)],320)-(220+6*148/22),41)
         row('water tank height',hi([(353,218)],375)-294-22,48.8);row('water tank width',46-ray((353,195.1,336),(0,1,0),('tank',))-ray((353,241.1,336),(0,-1,0),('tank',)),43.5)
         row('roof edge with its mouldings past the back wall',(700-453)-ray((240,700,313),(0,-1,0),()),63.6)
