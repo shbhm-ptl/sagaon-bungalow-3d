@@ -29,20 +29,26 @@ def extra(p,f):
     else:
         c.setDash([5,3.4]);c.setStrokeColorRGB(.62,.45,.1);p.lw(.28);p.line((198,300),(471,300),(471,444),(198,444),(198,300));c.setDash();c.setStrokeGray(0)
 def roof(p):
-    c=p.c;r=PJ['roof'];a,b,x,y=r['skylight'];c.setStrokeColorRGB(.1,.4,.7);p.lw(.35);c.setDash([5,3]);p.rect(a,b,x,y,0,0);c.setDash();c.setStrokeGray(0)
-    label(p,'SUNROOF OVER THE STAIRS','',162,180,.74);p.lw(.18)
-    for q in r['tanks']:c.setFillGray(1);p.circ(*q,21.5);p.circ(*q,8,0)
-    p.line((273.5,246),(300,276));label(p,'2 WATER TANKS','1,000 litres each, on top',352,284,.74)
-    n=r['solar']['each'];h=r['solar']['size'][0]+1.2
+    c=p.c;r=PJ['roof'];TI=(.93,.84,.78);x0,x1,y0,yr,yc=-70,550,-70,60,106;sc=2*yr-y0-yc;h=yr-y0
+    # tiled slope over the front, with the triangle over the entrance
+    c.setFillColorRGB(*TI);c.setStrokeGray(0);p.lw(.25);p.poly([(x0,y0),(x1,y0),(x1,yc),(x0,yc)]);p.lw(.16);A,B,C,D=(x0+h,yr),(x1-h,yr),(x1-sc,yc),(x0+sc,yc)
+    for q in(((x0,y0),A),((x1,y0),B),(C,B),(D,A),(A,B)):p.line(*q)
+    c.setFillGray(1);p.poly([(108,-90),(372,-90),(372,y0),(240,54),(108,y0)]);c.setFillColorRGB(*TI);p.poly([(108,-90),(240,-90),(240,54),(108,y0)]);p.poly([(372,-90),(240,-90),(240,54),(372,y0)])
+    c.setFillGray(1);p.lw(.2);p.rect(236,0,338,98);p.line((250,98),(250,133));p.line((322,98),(322,133))
+    for q in r['tanks']:p.circ(*q,21.4);p.circ(*q,8,0)
+    label(p,'TANK ROOM','2 tanks, 1,000 litres each',410,76,.74,.96);label(p,'SLOPED ROOF','',70,20,.95,.96);label(p,'TRIANGLE OVER THE ENTRANCE','',240,-76,.6,.96)
+    # stair room: tiled, with the sunroof on its back slope
+    c.setStrokeColorRGB(.1,.4,.7);p.lw(.35);c.setDash([5,3]);p.rect(138,264,228,302,0,0);c.setDash();c.setStrokeGray(0);label(p,'SUNROOF','',183,283,.62,.96)
+    n=r['solar']['each'];g=r['solar']['size'][0]+1.2;p.lw(.18)
     for X,Y in r['solar']['at']:
-        for k in range(n):c.setFillColorRGB(*SO);p.lw(.18);p.rect(X,Y+k*h,X+84.8,Y+k*h+44.6);p.lw(.06);[p.line((X+84.8*j/6,Y+k*h),(X+84.8*j/6,Y+k*h+44.6)) for j in range(1,6)]
-    label(p,'SOLAR PANELS','12, facing south',390,75,.86,.96);label(p,'OPEN ROOF','',110,70,1.05)
+        for k in range(n):c.setFillColorRGB(*SO);p.lw(.18);p.rect(X,Y+k*g,X+84.8,Y+k*g+44.6);p.lw(.06);[p.line((X+84.8*j/6,Y+k*g),(X+84.8*j/6,Y+k*g+44.6)) for j in range(1,6)]
+    label(p,'SOLAR PANELS','12, facing south',390,387,.86,.96);label(p,'OPEN TERRACE','',400,170,1.0)
     for q in r['pipes']:c.setFillColorRGB(.2,.45,.75);p.circ(*q,3.2)
 O['extra']=extra;O['roof']=roof
 def page(c):
-    k=25.4/40;s=25.4/64;c.setFillGray(1);c.rect(0,0,841*MM,594*MM,stroke=0,fill=1);draw(c,O,'ff',(452,174),k);third(c,O,(112,322),s);draw(c,O,'gf',(131,97),s,True)
+    k=25.4/40;s=25.4/64;c.setFillGray(1);c.rect(0,0,841*MM,594*MM,stroke=0,fill=1);draw(c,O,'ff',(452,174),k);third(c,O,(112,338),s);draw(c,O,'gf',(131,97),s,True)
     c.setFillGray(0);c.setFont('PM',12*MM);c.drawString(40*MM,562*MM,'New plan');c.setFont('PR',12*MM);c.drawString(104*MM,562*MM,f"Version {PJ['version']}")
-    head(c,452-48*k,174+(453+48+34)*k,'UPPER FLOOR','3 bedrooms, 3 bathrooms, 3 walk-in closets');head(c,112-48*s,322+501*s+6,'ROOF','water tanks, sunroof and solar panels',5.6,4.4);head(c,112-48*s,97+453*s+6,'GROUND FLOOR','porch opens to both front terraces',5.6,4.4)
+    head(c,452-48*k,174+(453+48+34)*k,'UPPER FLOOR','3 bedrooms, 3 bathrooms, 3 walk-in closets');head(c,112-48*s,338+501*s+5,'ROOF','sloped front, open terrace at the back',5.6,4.4);head(c,112-48*s,97+453*s+6,'GROUND FLOOR','porch opens to both front terraces',5.6,4.4)
     notes(c,['The pooja has the store on one side and a closet on the other. No bathroom touches it.','Nothing wet is above the kitchen and dining area. The bedroom and its closet are there instead.','All three upstairs bathrooms sit above a ground floor bathroom or the storage, so pipes run straight down.','The store has a sliding door to the back left balcony, which had no way in before.','Electrical cupboard under the stairs, with one pipe for all cables up to the roof.'],440,104,358,5.2)
     c.setStrokeGray(.2);c.setLineWidth(.2*MM);c.line(40*MM,40*MM,801*MM,40*MM);c.setFillGray(0);c.setFont('PM',5.4*MM);c.drawString(40*MM,28*MM,'Bungalow, Sagaon: new plan');c.setFont('PR',4.2*MM);c.drawString(40*MM,20.5*MM,'Upper floor 1:40, other floors 1:64, on A1. For choosing a layout, not for construction.')
     for x,col,t in((272,BA,'Bathroom'),(322,PO,'Pooja'),(362,CT,'Walk-in closet'),(424,ST_,'Stairs'),(462,KI,'Kitchen, dashed upstairs')):swatch(c,x,24.5,4.4,col,t)

@@ -172,12 +172,13 @@
    "sky": [112, 210, 212, 282]
   }
  },
- "version": 1,
+ "version": 2,
  "roof": {
-  "note": "flat top on the stair room with a raised edge, water tanks and a skylight over the stairs; solar panels low behind the parapet",
+  "note": "style 3: tiled slope over the front with a triangle over the entrance; open terrace at the back; tank room behind the front slope; sunroof on the back slope of the stair room",
+  "style": 3,
   "skylight": [112, 210, 212, 282],
-  "tanks": [[252, 223], [252, 269]],
-  "solar": {"at": [[290, 6], [405, 6], [290, 318], [405, 318]], "each": 3, "size": [44.6, 89.7], "tilt": 19},
+  "tanks": [[286, 28], [286, 72]],
+  "solar": {"at": [[290, 318], [405, 318], [-30, 318], [75, 318]], "each": 3, "size": [44.6, 89.7], "tilt": 19},
   "pipes": [[-2.8, 190], [-2.8, 288], [204, 455.8], [276, 455.8]]
  },
  "rain": {
