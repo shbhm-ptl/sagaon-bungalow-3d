@@ -2,13 +2,13 @@
 # One script for the whole project. Works on a Mac with Blender installed, and on a Linux machine without a screen.
 #   ./run.sh setup      get what is missing
 #   ./run.sh model      plan -> 3D shapes            (needs Node)
-#   ./run.sh blend      3D shapes -> bungalow_new_plan.blend
+#   ./run.sh blend      3D shapes -> bungalow_plan_9.blend
 #   ./run.sh open       open the model in Blender    (Mac)
 #   ./run.sh pictures   render pictures into renders/   e.g.  ./run.sh pictures --cam 10,21 --samples 512
 #   ./run.sh video mac  render the 2-minute walkthrough. Up to three Macs can share it: ./run.sh video mac, video work, video mini
 #   ./run.sh join       put the frames together into one video. Name the other Macs or folders to copy frames from first: ./run.sh join mini ~/Downloads/video
 #   ./run.sh measure    measure the finished model and compare it with the plan
-#   ./run.sh web        make the browser version, out/Sagaon_Bungalow_New_Plan.html
+#   ./run.sh web        make the browser version, out/Sagaon_Bungalow_Plan_9.html
 #   ./run.sh all        model + blend + web
 set -e
 cd "$(dirname "$0")"

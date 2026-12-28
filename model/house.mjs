@@ -1,6 +1,6 @@
 import fs from 'fs';
 import {at,emit,box,loft,cyl,ball,tube,bar,plane,quad,quadTo,grid,light,item,cur,mirrors,wp,rnd,seed,noise} from './geo.mjs';
-export const PLAN=JSON.parse(fs.readFileSync(new URL('../plans/'+(process.env.PLAN??'new_plan')+'.json',import.meta.url)));
+export const PLAN=JSON.parse(fs.readFileSync(new URL('../plans/'+(process.env.PLAN??'plan_9')+'.json',import.meta.url)));
 export const WALLS=PLAN.walls,ROOMS=PLAN.rooms,FZ=PLAN.floors,GR={gf:'gf',ff:'ff',tf:'roof'};
 export const CHS=PLAN.ceilings??{gf:120,ff:120,tf:100},CH=CHS.gf,FF=FZ.ff,TF=FZ.tf,DOOR=84,SILL=36,HEAD=96,VENT=66,GROUND=-30,APX=700,APZ=-(118-GROUND);
 // height of an opening: windows, 30 inch vents, sliding doors, and doors

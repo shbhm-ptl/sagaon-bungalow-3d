@@ -377,7 +377,7 @@
     []
    ],
    [
-    "New bedroom/stairs",
+    "Bedroom 5/stairs",
     "x",
     9,
     222,
@@ -386,7 +386,7 @@
     [["D3", 44, 74]]
    ],
    [
-    "New bedroom/closets",
+    "Bedroom 5/closets",
     "y",
     9,
     196.5,
@@ -551,7 +551,7 @@
   },
   "toilet": {
    "f": "gf",
-   "label": "Toilet",
+   "label": "Bathroom 2",
    "size": "8'-3\" x 5'-0\"",
    "poly": [
     [342, 162],
@@ -563,7 +563,7 @@
   },
   "powder": {
    "f": "gf",
-   "label": "Powder room",
+   "label": "Bathroom 1",
    "size": "7'-9\" x 5'-0\"",
    "poly": [
     [348, 231],
@@ -575,7 +575,7 @@
   },
   "storage": {
    "f": "gf",
-   "label": "Storage",
+   "label": "Storage 1",
    "size": "7'-2\" x 7'-6\"",
    "poly": [
     [9, 201],
@@ -610,9 +610,9 @@
    ],
    "open": [13]
   },
-  "bedn": {
+  "bed5": {
    "f": "ff",
-   "label": "New bedroom",
+   "label": "Bedroom 5",
    "size": "15'-7\" x 15'-8\"",
    "poly": [
     [9, 9],
@@ -622,9 +622,9 @@
    ],
    "wall": "blush"
   },
-  "closetn": {
+  "closet5": {
    "f": "ff",
-   "label": "Walk-in closet, new bedroom",
+   "label": "Walk-in closet 5",
    "size": "6'-10\" x 5'-8\"",
    "poly": [
     [200.5, 9],
@@ -634,9 +634,9 @@
    ],
    "plain": 1
   },
-  "closetf": {
+  "closet4": {
    "f": "ff",
-   "label": "Walk-in closet, front right bedroom",
+   "label": "Walk-in closet 4",
    "size": "6'-10\" x 5'-8\"",
    "poly": [
     [200.5, 81.5],
@@ -646,9 +646,9 @@
    ],
    "plain": 1
   },
-  "bathn": {
+  "bath5": {
    "f": "ff",
-   "label": "Bath, new bedroom",
+   "label": "Bathroom 5",
    "size": "7'-2\" x 7'-6\"",
    "poly": [
     [9, 201],
@@ -660,7 +660,7 @@
   },
   "store": {
    "f": "ff",
-   "label": "Store",
+   "label": "Storage 2",
    "size": "9'-3\" x 12'-0\"",
    "poly": [
     [9, 300],
@@ -683,7 +683,7 @@
   },
   "mtoilet": {
    "f": "ff",
-   "label": "Master toilet",
+   "label": "Bathroom 3",
    "size": "10'-0\" x 8'-0\"",
    "poly": [
     [198, 348],
@@ -695,7 +695,7 @@
   },
   "bed3": {
    "f": "ff",
-   "label": "Back right bedroom",
+   "label": "Bedroom 3",
    "size": "15'-0\" x 9'-0\", plus 12'-0\" x 8'-9\"",
    "poly": [
     [291, 231],
@@ -708,7 +708,7 @@
   },
   "bed4": {
    "f": "ff",
-   "label": "Front right bedroom",
+   "label": "Bedroom 4",
    "size": "15'-0\" x 12'-0\"",
    "poly": [
     [291, 9],
@@ -720,7 +720,7 @@
   },
   "toilet2": {
    "f": "ff",
-   "label": "Toilet, front right bedroom",
+   "label": "Bathroom 4",
    "size": "8'-3\" x 5'-0\"",
    "poly": [
     [342, 162],
@@ -732,7 +732,7 @@
   },
   "hall3": {
    "f": "tf",
-   "label": "Stair hall",
+   "label": "Stair room",
    "size": "4'-4\" x 7'-6\" plus the stairs",
    "poly": [
     [100, 201],

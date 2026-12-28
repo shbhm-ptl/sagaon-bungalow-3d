@@ -2,8 +2,8 @@
    Mac: /Applications/Blender.app/Contents/MacOS/Blender -b --python blender/measure.py     Linux: python3 blender/measure.py"""
 import bpy,json,os,re
 from mathutils import Vector
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));P=json.load(open(R+'/plans/new_plan.json'));I=.0254
-bpy.ops.wm.open_mainfile(filepath=R+'/bungalow_new_plan.blend');S=bpy.context.scene;D=bpy.context.evaluated_depsgraph_get()
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));P=json.load(open(R+'/plans/plan_9.json'));I=.0254
+bpy.ops.wm.open_mainfile(filepath=R+'/bungalow_plan_9.blend');S=bpy.context.scene;D=bpy.context.evaluated_depsgraph_get()
 WALL=('painted walls','cream walls','blush walls','stone wall tiles');FLOOR=('stone','chevron');CEIL=('ceiling',)
 def ray(p,d,mats,far=700):   # distance in inches to the first face with one of these materials, passing through everything else
     o=Vector(p)*I;d=Vector(d);t=0

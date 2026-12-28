@@ -1,15 +1,15 @@
-# New plan, version 3: what was decided and what the engineer needs to know
+# Plan 9, version 3: what was decided and what the engineer needs to know
 
 **Rooms**
 
-- The pooja has the store on one side and a closet on the other. No bathroom shares a wall with it.
+- The pooja has storage 2 on one side and walk-in closet 3 on the other. No bathroom shares a wall with it.
 - No bathroom is above the kitchen and dining area.
-- Upstairs bathrooms sit above the ground floor toilet, the powder room and the storage.
-- The store opens to the back left balcony. The porch opens to both front terraces.
+- Bathroom 3 is above bathroom 1, bathroom 4 is above bathroom 2, and bathroom 5 is above storage 1.
+- Storage 2 opens to balcony 6 (back left). The porch opens to both front terraces.
 
 **Roof**
 
-- Tiled slope over the front half with a triangle (pediment) over the entrance, on two columns that stand on the porch. Open terrace at the back.
+- This is Roof 3. Tiled slope over the front half with a triangle (pediment) over the entrance, on two columns that stand on the porch. Open terrace at the back.
 - The left, back and right roof edges run in one straight line, 4 feet outside the house walls, also where there is no balcony below. The engineer needs to size this 4-foot overhang for its own weight plus the stone railing on its edge.
 - The slope ends at an upright wall, not on the flat terrace, so water can't collect in a joint there.
 - Gutters along all edges of the slope. Terrace floor falls towards the four rain pipes, which go down along the house walls, so each one passes through the roof slab. Seal around each pipe.
@@ -29,7 +29,7 @@
 
 **Sizes**
 
-- All sizes are on sheets 2 and 3 of `New_Plan.pdf`. `blender/measure.py` measures the finished 3D model from wall to wall and floor to ceiling and compares it with the plan. All 20 rooms match.
+- All sizes are on sheets 2 and 3 of `Plan_9.pdf`. `blender/measure.py` measures the finished 3D model from wall to wall and floor to ceiling and compares it with the plan. All 20 rooms match.
 - Room sizes are between bare brick walls. Plaster takes about half an inch off each side.
 - Ceilings are 9'-10" on the ground floor and 9'-8" upstairs. That leaves 8 and 10 inches for plaster, a 5 inch slab, waterproofing and floor.
 - Railings: stairs and balconies 3'-5", roof 3'-8" with 3'-11" posts. Garden wall 4'-11".
@@ -43,8 +43,8 @@
 
 **Still open**
 
-- Is a third walk-in closet wanted, or should that space be something else?
+- Is walk-in closet 3 wanted, or should that space be something else?
 - Column positions, slab thickness and floor height (drawn at 10'-6" floor to floor).
-- Front right bedroom upstairs: its only opening is the glass balcony door. Ask if that counts as its window, or add one on the side wall.
+- Bedroom 4: its only opening is the glass balcony door. Ask if that counts as its window, or add one on the side wall.
 - The pooja has no window. A small vent high up in the back wall would let the lamp and incense smoke out.
 - Position and size of the rain tank, away from the foundations.

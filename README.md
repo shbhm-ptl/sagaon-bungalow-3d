@@ -1,13 +1,13 @@
 # Sagaon bungalow in 3D
 
-Plan A of the new floor plans as a full 3D model: ground floor, upper floor with 3 bedrooms and 2 walk-in closets, and one staircase that goes up to the open roof.
+The house as a full 3D model: ground floor, upper floor with 3 bedrooms, and one staircase that goes up to the roof terrace. The current plan is **Plan 9** with **Roof 3**. Plans A to H came before it.
 
 | File | What it is |
 |---|---|
-| `bungalow_plan_a.blend` | The finished model. Open it in Blender 5.3 or newer. Everything is inside the file. |
-| `plans/new_plan.json`, `plans/New_Plan.pdf` | The new plan, as numbers and as drawings: floors, ground floor with sizes, heights and size check. `plans/NOTES.md` lists what was decided. |
-| `browser/Sagaon_Bungalow_New_Plan.html` | The new plan in 3D for any web browser. |
-| `browser/Sagaon_Bungalow_Plan_A.html` | The same house for any web browser, on a phone or computer. One file, nothing to install. |
+| `bungalow_plan_a.blend` | The finished model of Plan A. Open it in Blender 5.3 or newer. Everything is inside the file. |
+| `plans/plan_9.json`, `plans/Plan_9.pdf` | Plan 9, as numbers and as drawings: floors, ground floor with sizes, heights and size check. `plans/NOTES.md` lists what was decided. |
+| `browser/Sagaon_Bungalow_Plan_9.html` | Plan 9 in 3D for any web browser. |
+| `browser/Sagaon_Bungalow_Plan_A.html` | Plan A in 3D for any web browser, on a phone or computer. One file, nothing to install. |
 | `plans/plan_a.json` | The plan itself: walls, doors, windows, rooms and stairs, in inches. |
 
 ## Look at it
@@ -67,12 +67,19 @@ Note: `./run.sh web` works out the light with Embree and has only been run on Li
 
 `assets/cache/` is not stored here. The build downloads those files from Poly Haven when it needs them.
 
+## Names
+
+Nothing is ever called "new". Plans, roofs and rooms have a number that stays the same, and each change to a plan raises its version.
+
+- Ground floor: Bedroom 1 (back left), Bedroom 2 (front right), Bathroom 1 (guests, also for bedroom 1), Bathroom 2 (bedroom 2), Storage 1.
+- Upper floor: Bedroom 3 (back right), Bedroom 4 (front right), Bedroom 5 (front left), Storage 2 (back left), pooja. A bathroom, walk-in closet or balcony has the number of its bedroom. Balcony 6 is the one at storage 2.
+
 ## What to keep in mind
 
-- This is for choosing a layout. An engineer still has to check the structure: the new floor over the living room, the stair openings, the balconies and the roof.
-- The new plan is what gets built by default. For the older Plan A, put `PLAN=plan_a` in front of the command, for example `PLAN=plan_a ./run.sh model`. The Blender file, the pictures and the video in this folder are still Plan A. They will be made again when the plan is settled.
+- This is for choosing a layout. An engineer still has to check the structure: the floor over the living room, the stair openings, the balconies and the roof.
+- Plan 9 is what gets built by default. For Plan A, put `PLAN=plan_a` in front of the command, for example `PLAN=plan_a ./run.sh model`. The Blender file, the pictures and the video in this folder are still Plan A. They will be made again when the plan is settled.
 - `python3 tools/plans/sheet.py` draws the floor plan sheet again.
-- Roof ideas: put `ROOF=1` to `ROOF=4` in front of the command to try a sloped roof (1 full slope, 2 slope round the edge, 3 front slope with a pediment, 4 slope above an open terrace). Without it the roof is flat.
+- Roof ideas: put `ROOF=1` to `ROOF=4` in front of the command to try a sloped roof (1 full slope, 2 slope round the edge, 3 front slope with a pediment, 4 slope above an open terrace). Without it you get Roof 3, the one that was picked.
 - The look of the outside is a first idea based on the reference photo.
 
 ## Credits
