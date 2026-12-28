@@ -15,4 +15,4 @@ for w,n in((400,'Regular'),(500,'Medium')):
 subprocess.run([D+'node_modules/.bin/esbuild',D+'web/app.js','--bundle','--minify','--format=iife','--outfile=/tmp/app.min.js','--log-level=warning'],check=True)
 h=open(D+'web/shell.html').read();app=open('/tmp/app.min.js').read().replace('</script','<\\/script')
 for k,v in(('__F400__',f[400]),('__F500__',f[500]),('__GEO__',base64.b64encode(open(D+'out/geo.bin.gz','rb').read()).decode()),('__META__',json.dumps(J,separators=(',',':'))),('__IMG__',json.dumps(im)),('__APP__',app)):h=h.replace(k,v)
-open(D+'out/Sagaon_Bungalow_Plan_A.html','w').write(h);print('html MB',len(h)/1e6)
+open(D+'out/Sagaon_Bungalow_New_Plan.html','w').write(h);print('html MB',len(h)/1e6)

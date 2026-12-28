@@ -5,6 +5,8 @@ Plan A of the new floor plans as a full 3D model: ground floor, upper floor with
 | File | What it is |
 |---|---|
 | `bungalow_plan_a.blend` | The finished model. Open it in Blender 5.3 or newer. Everything is inside the file. |
+| `plans/new_plan.json`, `plans/New_Plan.pdf` | The new plan (version 1), as numbers and as a drawing. `plans/NOTES.md` lists what was decided. |
+| `browser/Sagaon_Bungalow_New_Plan.html` | The new plan in 3D for any web browser. |
 | `browser/Sagaon_Bungalow_Plan_A.html` | The same house for any web browser, on a phone or computer. One file, nothing to install. |
 | `plans/plan_a.json` | The plan itself: walls, doors, windows, rooms and stairs, in inches. |
 
@@ -66,7 +68,8 @@ Note: `./run.sh web` works out the light with Embree and has only been run on Li
 ## What to keep in mind
 
 - This is for choosing a layout. An engineer still has to check the structure: the new floor over the living room, the stair openings, the balconies and the roof.
-- Plan A is not final. To try another plan, copy `plans/plan_a.json`, change it, and run with `PLAN=plan_b ./run.sh model`. The furniture positions are in `model/scene.mjs`.
+- The new plan is what gets built by default. For the older Plan A, put `PLAN=plan_a` in front of the command, for example `PLAN=plan_a ./run.sh model`. The Blender file, the pictures and the video in this folder are still Plan A. They will be made again when the plan is settled.
+- `python3 tools/plans/sheet.py` draws the floor plan sheet again.
 - The look of the outside is a first idea based on the reference photo.
 
 ## Credits

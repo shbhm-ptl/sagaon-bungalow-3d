@@ -1,6 +1,6 @@
 import fs from 'fs';
 import {at,emit,box,loft,cyl,ball,tube,bar,plane,quad,quadTo,grid,light,item,cur,mirrors,wp,rnd,seed,noise} from './geo.mjs';
-export const PLAN=JSON.parse(fs.readFileSync(new URL('../plans/'+(process.env.PLAN??'plan_a')+'.json',import.meta.url)));
+export const PLAN=JSON.parse(fs.readFileSync(new URL('../plans/'+(process.env.PLAN??'new_plan')+'.json',import.meta.url)));
 export const WALLS=PLAN.walls,ROOMS=PLAN.rooms,FZ=PLAN.floors,GR={gf:'gf',ff:'ff',tf:'roof'};
 export const CH=120,FF=FZ.ff,TF=FZ.tf,DOOR=84,SILL=36,HEAD=96,VENT=66,GROUND=-30,APX=700,APZ=-(118-GROUND);
 // height of an opening: windows, 30 inch vents, sliding doors, and doors
@@ -26,7 +26,7 @@ const BASE=[[0,0],[.9,0],[.9,4.6],[.55,5.4],[.45,5.9],[0,6]],RAIL=[[0,0],[.5,.2]
 for(const[id,r]of Object.entries(ROOMS)){const z=FZ[r.f],h=r.h??CH;cur.g=GR[r.f];cur.room=id;r.z=z;const E=edges(r.poly),X=r.poly.map(p=>p[0]),Y=r.poly.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
   const fl=r.floor??polyRects(r.poly);const toR=R=>R.map(([a,b,c,d])=>[a-x0,b-y0,c-x0,d-y0]);
   plane([x0,y0,z],[1,0,0],[0,1,0],x1-x0,y1-y0,toR(fl),[0,0,1],r.bath?'stone':r.f==='tf'?'stone':'chevron',.45);
-  cur.g=r.f==='gf'?'ff':'roof';plane([x0,y0,z+h],[1,0,0],[0,1,0],x1-x0,y1-y0,toR(polyRects(r.poly)),[0,0,-1],'ceiling',1.3);cur.g=GR[r.f];
+  cur.g=r.f==='gf'?'ff':'roof';plane([x0,y0,z+h],[1,0,0],[0,1,0],x1-x0,y1-y0,toR(polyRects(r.poly,r.sky?[r.sky]:[])),[0,0,-1],'ceiling',1.3);cur.g=GR[r.f];
   const wm=r.bath?'wallstone':(r.wall??'paint'),tm='trim';
   E.forEach((e,i)=>{ if(r.open?.includes(i))return; const ops=edgeOps(r.f,e);
     plane([e.a[0],e.a[1],z],[e.d[0],e.d[1],0],[0,0,1],e.l,h,wallRects(e.l,h,ops),[e.n[0],e.n[1],0],wm,.62);
