@@ -1,3 +1,13 @@
+# Plans 13, 14 and 15 (2 January 2027)
+
+The design changed: arched porch on the left with a terrace on top, sloped slate roof, no roof terrace. Based on six pictures (Front 1 to Front 6, sheet A-05 of `Plans_13_14_15.pdf`). Plan 10 and its 3D model stay in the project until one of these is picked.
+
+- Asked for: 2 bedrooms down, 3 up, 1,600 to 2,000 sq ft carpet area per floor, a much bigger living room, ceilings 11'-6". It should feel like a village house, not a city flat.
+- Plan 13: the engineer's layout, made bigger. Plan 14: both ground floor bedrooms on one side. Plan 15: one open hall, half of the living room double height.
+- Carpet area is everything inside the outside walls, inside walls included, without porch, verandah and balconies. Plan 10 had about 1,370 sq ft per floor measured the same way.
+- Rules kept: no bathroom above kitchen, dining or pooja, no bathroom next to the pooja, no balcony that joins front and back. `tools/drawings/check13.py` checks these, and doors, furniture and windows.
+- The water tanks go in the small box behind the front roof. In Plans 14 and 15 it stands on the walls of the stairs.
+
 # Plan 10, version 2: what was decided and what the engineer needs to know
 
 **Decided**

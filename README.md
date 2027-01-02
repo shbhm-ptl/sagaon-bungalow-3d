@@ -24,6 +24,15 @@ The house as a full 3D model: ground floor, upper floor with 3 bedrooms, and one
 
 **In a browser:** open `browser/Sagaon_Bungalow_Plan_10.html`.
 
+## Plans 13, 14 and 15 (not picked yet)
+
+```
+python3 tools/drawings/sheets13.py    # plans/Plans_13_14_15.pdf and pictures in out/drawings/options13/
+python3 tools/drawings/check13.py     # areas, doors, furniture, bathroom rules
+```
+
+It needs `python3 -m pip install reportlab shapely` and poppler (`brew install poppler`). Walls, rooms and furniture are in `tools/drawings/plans13.py`.
+
 ## Film the quick walkthrough of Plan 10
 
 ```
